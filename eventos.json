@@ -164,6 +164,23 @@
     },
     {
         "id": 12,
+        "titulo": "Mafalda Inmersiva",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "Recoleta",
+        "lugar": "Centro Cultural Recoleta (Junin 1930)",
+        "organizador": "Centro Cultural Recoleta",
+        "fecha": "2026-11-29",
+        "fechaTexto": "Hasta el 29 de noviembre",
+        "hora": "12:00 a 14:30 hs",
+        "precio": "Pago (desde $24.000)",
+        "urlCompra": "https://www.ticketek.com.ar/mafalda-inmersiva/centro-cultural-recoleta",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Experiencia interactiva e inmersiva basada en el icónico personaje de Quino para recorrer en familia."
+    },
+    {
+        "id": 13,
         "titulo": "La Bomba de Tiempo",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -180,7 +197,7 @@
         "descripcion": "Clásico ritual de percusión con señas en vivo en el patio de Ciudad Cultural Konex para arrancar la semana a puro ritmo."
     },
     {
-        "id": 13,
+        "id": 14,
         "titulo": "Hot Wheels City Experience",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -197,7 +214,7 @@
         "descripcion": "Experiencia interactiva que combina velocidad y diversión para toda la familia con estaciones temáticas, autos emblemáticos, Zona Gamer, Museo Hot Wheels y un circuito de karting."
     },
     {
-        "id": 14,
+        "id": 15,
         "titulo": "La Casa de Bluey",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -214,7 +231,7 @@
         "descripcion": "Experiencia inmersiva de la serie infantil con sonido de alta definición, mapping, iluminación y recursos visuales para recorrer la casa de Bluey, cumplir misiones sorpresa y resolver desafíos interactivos."
     },
     {
-        "id": 15,
+        "id": 16,
         "titulo": "Muestra de Cierre del Taller de Danza Contemporánea del Teatro San Martín",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -228,7 +245,7 @@
         "descripcion": "Tradicional muestra de fin de año con piezas coreográficas originales interpretadas por los estudiantes del curso trienal."
     },
     {
-        "id": 16,
+        "id": 17,
         "titulo": "10ª Semana de Sitges en Buenos Aires",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -244,7 +261,7 @@
         "descripcion": "Selección de películas del Festival de cine fantástico de Sitges con la presencia de autoridades del festival internacional."
     },
     {
-        "id": 17,
+        "id": 18,
         "titulo": "Semana de Sitges en Buenos Aires",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -260,7 +277,7 @@
         "descripcion": "Ciclo de cine fantástico internacional con proyecciones presentadas por autoridades del festival español de Sitges."
     },
     {
-        "id": 18,
+        "id": 19,
         "titulo": "Fiesta del Queso Tandilero",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -277,7 +294,7 @@
         "descripcion": "Fiesta popular en cercanías del Parque Independencia que celebra la tradición quesera de Tandil con stands de venta de productos locales, clases de cocina, capacitaciones, sector de juegos infantiles, espectáculos musicales, patio de comidas y foodtrucks."
     },
     {
-        "id": 19,
+        "id": 20,
         "titulo": "D'gustar: Festival de Colectividades en Mercedes",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -294,7 +311,7 @@
         "descripcion": "Gran feria gastronómica con más de 30 puestos con platos típicos y sabores internacionales para disfrutar en familia. Habrá más de 30 shows en vivo durante el fin de semana largo, con los cierres de Las Guerreras K-pop, G Sony y El Súper Quinteto."
     },
     {
-        "id": 20,
+        "id": 21,
         "titulo": "Feria D'Gustar en Mercedes",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -308,7 +325,7 @@
         "descripcion": "Festival de colectividades con más de 30 propuestas gastronómicas y shows en vivo para toda la familia."
     },
     {
-        "id": 21,
+        "id": 22,
         "titulo": "Recital de Diego Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -325,7 +342,7 @@
         "descripcion": "Concierto imperdible de Diego Torres repasando sus grandes éxitos en el estadio cubierto."
     },
     {
-        "id": 22,
+        "id": 23,
         "titulo": "Recital de Ángela Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -342,7 +359,7 @@
         "descripcion": "Presentación en vivo de Ángela Torres en doble fecha dentro de la agenda de diciembre."
     },
     {
-        "id": 23,
+        "id": 24,
         "titulo": "Fiesta La Mágica - Despedida del Año",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -359,7 +376,7 @@
         "descripcion": "Fiesta de cumbia al aire libre frente al río en Costanera Norte con shows en vivo y DJs residentes para cerrar el año."
     },
     {
-        "id": 24,
+        "id": 25,
         "titulo": "D'gustar: Fiesta de las Colectividades en Gral. Las Heras",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -376,7 +393,7 @@
         "descripcion": "Feria de las colectividades con comidas típicas del mundo, artesanos y espectáculos culturales. El escenario contará con artistas locales y los shows estelares de G Sony, Las Guerreras K-pop y Grupo Anaconda."
     },
     {
-        "id": 25,
+        "id": 26,
         "titulo": "Parque Navideño en Ituzaingó",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -393,7 +410,7 @@
         "descripcion": "Finde temático navideño con premiaciones deportivas, bandas en vivo, parque navideño, shows infantiles, personajes festivos y espacio de pausa sensorial."
     },
     {
-        "id": 26,
+        "id": 27,
         "titulo": "Fiesta de las Colectividades en Gral. Las Heras",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -407,7 +424,7 @@
         "descripcion": "Festival con comidas del mundo, más de 30 propuestas gastronómicas, feria de emprendedores y shows en vivo de G Sony, Las Guerreras K-pop y Grupo Anaconda."
     },
     {
-        "id": 27,
+        "id": 28,
         "titulo": "Feria Ilustrada",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -421,7 +438,7 @@
         "descripcion": "Tercera y última edición del año con más de 100 stands de artistas, ilustraciones, stickers, cerámica y concurso de dibujo."
     },
     {
-        "id": 28,
+        "id": 29,
         "titulo": "Feria Ilustrada 3ra Edición",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -435,7 +452,7 @@
         "descripcion": "Feria de ilustración, stickers y cerámicas con más de 100 stands de artistas, concursos de dibujo y música."
     },
     {
-        "id": 29,
+        "id": 30,
         "titulo": "Cine Bajo las Estrellas: Ciclo Ciencia Ficción",
         "categoria": "Entretenimiento",
         "zona": "Zona Norte",
@@ -452,7 +469,7 @@
         "descripcion": "Proyección al aire libre frente al río. Se recomienda traer reposera o manta."
     },
     {
-        "id": 30,
+        "id": 31,
         "titulo": "Feria Kawaii Edición Navideña",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -469,7 +486,7 @@
         "descripcion": "Edición especial navideña con más de 300 tiendas de indumentaria, accesorios, cosméticos, zona gastronómica oriental, desfiles, sorteos y actividades recreativas."
     },
     {
-        "id": 31,
+        "id": 32,
         "titulo": "Extremos",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -486,7 +503,7 @@
         "descripcion": "Thriller psicológico protagonizado por Silvia Kutika, Julia Zenko y Judith Gabbani sobre un enfrentamiento límite que pone a prueba la verdad, los prejuicios y la justicia."
     },
     {
-        "id": 32,
+        "id": 33,
         "titulo": "Pablo Angeli presenta \"Catarsis con Carmen\"",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -503,7 +520,7 @@
         "descripcion": "Show de humor y stand up de Pablo Angeli junto a su icónico personaje Carmen, con monólogos cómicos, ocurrencias familiares y participación del público."
     },
     {
-        "id": 33,
+        "id": 34,
         "titulo": "Fiesta Nacional de la Cebada Cervecera",
         "categoria": "Música y Recitales",
         "zona": "Zona Sur",
@@ -520,7 +537,7 @@
         "descripcion": "Celebración tradicional de cuatro jornadas a orillas de la laguna de Puan con recitales en vivo, jineteada, deportes náuticos, patio de comidas, feria de artesanos y zona de camping."
     },
     {
-        "id": 34,
+        "id": 35,
         "titulo": "El escritor de todas las cosas",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -537,7 +554,7 @@
         "descripcion": "Obra escrita y dirigida por Javier Daulte y protagonizada por Darío Grandinetti sobre el paso del tiempo, la memoria, los vínculos familiares y la necesidad de crear."
     },
     {
-        "id": 35,
+        "id": 36,
         "titulo": "El Jefe del Jefe",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -554,7 +571,7 @@
         "descripcion": "Comedia protagonizada por Diego Peretti y Federico D'Elía donde el dueño de una empresa contrata a un actor desocupado para hacerse pasar por el presidente ficticio de la compañía."
     },
     {
-        "id": 36,
+        "id": 37,
         "titulo": "Caídos del Mapa",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
