@@ -67,13 +67,16 @@
         "categoria": "Entretenimiento",
         "zona": "Zona Oeste",
         "localidad": "Luján",
-        "lugar": "Basílica de Luján (San Martín y 25 de Mayo)",
+        "lugar": "Basílica de Luján (Plaza Belgrano)",
         "organizador": "Grupo Peregrinación a Luján en Bicicleta",
         "fecha": "2026-11-29",
-        "fechaTexto": null,
+        "fechaTexto": "29 de noviembre",
         "hora": "12:30 hs",
         "precio": "Gratuito",
-        "descripcion": "Tradicional peregrinación que convoca a más de 4 mil ciclistas bajo el lema Sí a la bici, no a las adicciones."
+        "urlCompra": null,
+        "reservaPrevia": false,
+        "urlReserva": null,
+        "descripcion": "Llegada de más de 4 mil ciclistas de la provincia bajo el lema Sí a la bici, no a las adicciones."
     },
     {
         "id": 6,
@@ -81,13 +84,16 @@
         "categoria": "Entretenimiento",
         "zona": "Zona Norte",
         "localidad": "Malvinas Argentinas",
-        "lugar": "Palacio Municipal (Av. Pte. Perón nº 4276)",
+        "lugar": "Palacio Municipal (Av. Pte. Perón 4276)",
         "organizador": "Subsecretaría de Deportes de la Municipalidad de Malvinas Argentinas",
         "fecha": "2026-11-29",
-        "fechaTexto": null,
+        "fechaTexto": "29 de noviembre",
         "hora": "06:00 hs",
         "precio": "Gratuito",
-        "descripcion": "Competencia atlética con tres distancias de 10 y 3 kilómetros, además de un circuito Kids y premiación."
+        "urlCompra": null,
+        "reservaPrevia": false,
+        "urlReserva": null,
+        "descripcion": "Competencia atlética con distancias de 10 y 3 kilómetros además de un circuito Kids y premiación."
     },
     {
         "id": 7,
@@ -95,13 +101,16 @@
         "categoria": "Arte y Cultura",
         "zona": "Zona Sur",
         "localidad": "La Plata",
-        "lugar": "Espacios físicos de La Plata",
-        "organizador": "FESAALP con el acompañamiento de la Municipalidad de La Plata y la Provincia",
+        "lugar": "Espacios físicos de la ciudad (La Plata)",
+        "organizador": "FESAALP",
         "fecha": "2026-11-29",
         "fechaTexto": "26 al 29 de noviembre",
-        "hora": "12:00 hs",
+        "hora": "Distintos horarios",
         "precio": "Gratuito",
-        "descripcion": "Difusión del cine independiente con talleres, conferencias, seminarios y competencias de largometrajes y cortometrajes."
+        "urlCompra": null,
+        "reservaPrevia": false,
+        "urlReserva": null,
+        "descripcion": "Difusión y promoción del cine independiente regional, nacional e internacional con talleres, conferencias, seminarios y competencias."
     },
     {
         "id": 8,
@@ -123,44 +132,50 @@
         "categoria": "Entretenimiento",
         "zona": "Zona Sur",
         "localidad": "Tandil",
-        "lugar": "Circuito Paseo de los Pioneros",
-        "organizador": "Perfil Extremo con el acompañamiento de la Municipalidad de Tandil",
+        "lugar": "Circuito Paseo de los Pioneros (Tandil)",
+        "organizador": "Perfil Extremo",
         "fecha": "2026-11-29",
-        "fechaTexto": null,
+        "fechaTexto": "29 de noviembre",
         "hora": "09:45 hs",
-        "precio": "Pago",
-        "descripcion": "Última fecha y cierre de temporada del Campeonato Open Bonaerense de Cross Country Olímpico de ciclismo.",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
+        "precio": "Pago (arancelado)",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Última fecha y cierre de temporada del campeonato en formato Cross Country Olímpico."
     },
     {
         "id": 10,
-        "titulo": "Festejos por el Día de la Tradición",
+        "titulo": "Festejos por el Día de la Tradición en Trenque Lauquen",
         "categoria": "Ferias y Artesanías",
-        "zona": "Zona Oeste",
+        "zona": "Zona Sur",
         "localidad": "Trenque Lauquen",
-        "lugar": "Predio ex Tres de Fierro (calles Macaya y Mirabelli)",
-        "organizador": "Dirección de Cultura de la Municipalidad de Trenque Lauquen",
+        "lugar": "Predio ex Tres de Fierro (Calles Macaya y Mirabelli)",
+        "organizador": "Marcelo Luengo y Dirección de Cultura",
         "fecha": "2026-11-29",
-        "fechaTexto": null,
+        "fechaTexto": "29 de noviembre",
         "hora": "10:00 hs",
-        "precio": "Pago (desde $5.000)",
-        "descripcion": "Jornada de destrezas criollas, almuerzo, pruebas de rienda y celebraciones tradicionales.",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
+        "precio": "$5.000",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Pruebas de destreza criolla, almuerzo y riendas generales en la Ampliación Urbana."
     },
     {
         "id": 11,
-        "titulo": "Museo Nacional de Aeronáutica - Aniversario",
-        "categoria": "Arte y Cultura",
+        "titulo": "Festejos 25 Años Museo Nacional de Aeronáutica",
+        "categoria": "Entretenimiento",
         "zona": "Zona Oeste",
         "localidad": "Morón",
         "lugar": "Museo Nacional de Aeronáutica (Av. Eva Perón 2200)",
         "organizador": "Museo Nacional de Aeronáutica",
         "fecha": "2026-11-29",
-        "fechaTexto": null,
+        "fechaTexto": "28 y 29 de noviembre",
         "hora": "10:00 a 18:00 hs",
-        "precio": "Pago (desde $4.000)",
-        "descripcion": "Celebración especial por los 25 años del museo con ingreso libre a plataforma y exhibición aeronáutica.",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
+        "precio": "Pago ($10.000)",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Celebración especial con aeronaves, muestras y actividades familiares en la Base Aérea de Morón."
     },
     {
         "id": 12,
@@ -168,16 +183,16 @@
         "categoria": "Arte y Cultura",
         "zona": "CABA",
         "localidad": "Recoleta",
-        "lugar": "Centro Cultural Recoleta (Junin 1930)",
+        "lugar": "Centro Cultural Recoleta (Junín 1930)",
         "organizador": "Centro Cultural Recoleta",
         "fecha": "2026-11-29",
-        "fechaTexto": "Hasta el 29 de noviembre",
-        "hora": "12:00 a 14:30 hs",
-        "precio": "Pago (desde $24.000)",
+        "fechaTexto": "Desde el 23/11 al 29/11",
+        "hora": "12:00 a 20:00 hs",
+        "precio": "Pago (desde $24000)",
         "urlCompra": "https://www.ticketek.com.ar/mafalda-inmersiva/centro-cultural-recoleta",
         "reservaPrevia": null,
         "urlReserva": null,
-        "descripcion": "Experiencia interactiva e inmersiva basada en el icónico personaje de Quino para recorrer en familia."
+        "descripcion": "Muestra interactiva y multisensorial que lleva el universo de Quino a un recorrido por 14 salas temáticas."
     },
     {
         "id": 13,
@@ -317,6 +332,57 @@
     },
     {
         "id": 21,
+        "titulo": "23º Fiesta del Provinciano",
+        "categoria": "Ferias y Artesanías",
+        "zona": "Zona Sur",
+        "localidad": "Berisso",
+        "lugar": "Playón Municipal y Centro de Residentes (Av. Montevideo y calle 8)",
+        "organizador": "Municipalidad de Berisso",
+        "fecha": "2026-11-29",
+        "fechaTexto": "26 al 29 de noviembre",
+        "hora": "17:00 hs",
+        "precio": "Gratuito",
+        "urlCompra": null,
+        "reservaPrevia": false,
+        "urlReserva": null,
+        "descripcion": "Cierre de la tradicional fiesta con Pericón Nacional, desfile de centros tradicionalistas y el festival de música y danza."
+    },
+    {
+        "id": 22,
+        "titulo": "Mate BA",
+        "categoria": "Gourmet",
+        "zona": "CABA",
+        "localidad": "Monserrat",
+        "lugar": "Av. de Mayo entre Piedras y Bernardo de Irigoyen",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-11-29",
+        "fechaTexto": "29 de noviembre",
+        "hora": "11:00 a 19:00 hs",
+        "precio": "Gratuito",
+        "urlCompra": null,
+        "reservaPrevia": false,
+        "urlReserva": null,
+        "descripcion": "Celebración del Día Nacional del Mate con feria, propuestas gastronómicas, shows y charlas."
+    },
+    {
+        "id": 23,
+        "titulo": "Historias secretas del Teatro Colón",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "San Nicolás",
+        "lugar": "Teatro Colón (Cerrito 618)",
+        "organizador": "Teatro Colón",
+        "fecha": "2026-11-29",
+        "fechaTexto": "28 de noviembre",
+        "hora": "17:00 y 18:00 hs",
+        "precio": "Pago",
+        "urlCompra": "https://teatrocolon.org.ar/produccion/historias-secretas-del-teatro-colon/",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Experiencia teatral e inmersiva que invita a recorrer los fantasmas y leyendas del icónico teatro."
+    },
+    {
+        "id": 24,
         "titulo": "La Bomba de Tiempo",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -333,7 +399,7 @@
         "descripcion": "Clásico ritual de percusión con señas en vivo en el patio de Ciudad Cultural Konex para arrancar la semana a puro ritmo."
     },
     {
-        "id": 22,
+        "id": 25,
         "titulo": "Hot Wheels City Experience",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -350,7 +416,7 @@
         "descripcion": "Experiencia interactiva que combina velocidad y diversión para toda la familia con estaciones temáticas, autos emblemáticos, Zona Gamer, Museo Hot Wheels y un circuito de karting."
     },
     {
-        "id": 23,
+        "id": 26,
         "titulo": "La Casa de Bluey",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -367,7 +433,7 @@
         "descripcion": "Experiencia inmersiva de la serie infantil con sonido de alta definición, mapping, iluminación y recursos visuales para recorrer la casa de Bluey, cumplir misiones sorpresa y resolver desafíos interactivos."
     },
     {
-        "id": 24,
+        "id": 27,
         "titulo": "Muestra de Cierre del Taller de Danza Contemporánea del Teatro San Martín",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -381,7 +447,7 @@
         "descripcion": "Tradicional muestra de fin de año con piezas coreográficas originales interpretadas por los estudiantes del curso trienal."
     },
     {
-        "id": 25,
+        "id": 28,
         "titulo": "10ª Semana de Sitges en Buenos Aires",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -397,7 +463,7 @@
         "descripcion": "Selección de películas del Festival de cine fantástico de Sitges con la presencia de autoridades del festival internacional."
     },
     {
-        "id": 26,
+        "id": 29,
         "titulo": "Fiesta del Queso Tandilero",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -414,7 +480,7 @@
         "descripcion": "Fiesta popular en cercanías del Parque Independencia que celebra la tradición quesera de Tandil con stands de venta de productos locales, clases de cocina, capacitaciones, sector de juegos infantiles, espectáculos musicales, patio de comidas y foodtrucks."
     },
     {
-        "id": 27,
+        "id": 30,
         "titulo": "D'gustar: Festival de Colectividades en Mercedes",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -431,7 +497,7 @@
         "descripcion": "Gran feria gastronómica con más de 30 puestos con platos típicos y sabores internacionales para disfrutar en familia. Habrá más de 30 shows en vivo durante el fin de semana largo, con los cierres de Las Guerreras K-pop, G Sony y El Súper Quinteto."
     },
     {
-        "id": 28,
+        "id": 31,
         "titulo": "Recital de Diego Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -448,7 +514,7 @@
         "descripcion": "Concierto imperdible de Diego Torres repasando sus grandes éxitos en el estadio cubierto."
     },
     {
-        "id": 29,
+        "id": 32,
         "titulo": "Recital de Ángela Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -465,7 +531,7 @@
         "descripcion": "Presentación en vivo de Ángela Torres en doble fecha dentro de la agenda de diciembre."
     },
     {
-        "id": 30,
+        "id": 33,
         "titulo": "Fiesta La Mágica - Despedida del Año",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -482,7 +548,7 @@
         "descripcion": "Fiesta de cumbia al aire libre frente al río en Costanera Norte con shows en vivo y DJs residentes para cerrar el año."
     },
     {
-        "id": 31,
+        "id": 34,
         "titulo": "D'gustar: Fiesta de las Colectividades en Gral. Las Heras",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -499,7 +565,7 @@
         "descripcion": "Feria de las colectividades con comidas típicas del mundo, artesanos y espectáculos culturales. El escenario contará con artistas locales y los shows estelares de G Sony, Las Guerreras K-pop y Grupo Anaconda."
     },
     {
-        "id": 32,
+        "id": 35,
         "titulo": "Parque Navideño en Ituzaingó",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -516,7 +582,7 @@
         "descripcion": "Finde temático navideño con premiaciones deportivas, bandas en vivo, parque navideño, shows infantiles, personajes festivos y espacio de pausa sensorial."
     },
     {
-        "id": 33,
+        "id": 36,
         "titulo": "Feria de Emprendedores y Voluntariado Lupita",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -533,7 +599,7 @@
         "descripcion": "Encuentro de fin de año con emprendedores creativos, actividades deportivas, gastronomía, música en vivo y atracciones familiares."
     },
     {
-        "id": 34,
+        "id": 37,
         "titulo": "Feria Ilustrada",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -547,7 +613,7 @@
         "descripcion": "Tercera y última edición del año con más de 100 stands de artistas, ilustraciones, stickers, cerámica y concurso de dibujo."
     },
     {
-        "id": 35,
+        "id": 38,
         "titulo": "Cine Bajo las Estrellas: Ciclo Ciencia Ficción",
         "categoria": "Entretenimiento",
         "zona": "Zona Norte",
@@ -564,7 +630,7 @@
         "descripcion": "Proyección al aire libre frente al río. Se recomienda traer reposera o manta."
     },
     {
-        "id": 36,
+        "id": 39,
         "titulo": "Feria Kawaii Edición Navideña",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -581,7 +647,7 @@
         "descripcion": "Edición especial navideña con más de 300 tiendas de indumentaria, accesorios, cosméticos, zona gastronómica oriental, desfiles, sorteos y actividades recreativas."
     },
     {
-        "id": 37,
+        "id": 40,
         "titulo": "Extremos",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -598,7 +664,7 @@
         "descripcion": "Thriller psicológico protagonizado por Silvia Kutika, Julia Zenko y Judith Gabbani sobre un enfrentamiento límite que pone a prueba la verdad, los prejuicios y la justicia."
     },
     {
-        "id": 38,
+        "id": 41,
         "titulo": "Pablo Angeli presenta \"Catarsis con Carmen\"",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -615,7 +681,7 @@
         "descripcion": "Show de humor y stand up de Pablo Angeli junto a su icónico personaje Carmen, con monólogos cómicos, ocurrencias familiares y participación del público."
     },
     {
-        "id": 39,
+        "id": 42,
         "titulo": "Fiesta Nacional de la Cebada Cervecera",
         "categoria": "Música y Recitales",
         "zona": "Zona Sur",
@@ -632,7 +698,7 @@
         "descripcion": "Celebración tradicional de cuatro jornadas a orillas de la laguna de Puan con recitales en vivo, jineteada, deportes náuticos, patio de comidas, feria de artesanos y zona de camping."
     },
     {
-        "id": 40,
+        "id": 43,
         "titulo": "El escritor de todas las cosas",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -649,7 +715,7 @@
         "descripcion": "Obra escrita y dirigida por Javier Daulte y protagonizada por Darío Grandinetti sobre el paso del tiempo, la memoria, los vínculos familiares y la necesidad de crear."
     },
     {
-        "id": 41,
+        "id": 44,
         "titulo": "El Jefe del Jefe",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -666,7 +732,7 @@
         "descripcion": "Comedia protagonizada por Diego Peretti y Federico D'Elía donde el dueño de una empresa contrata a un actor desocupado para hacerse pasar por el presidente ficticio de la compañía."
     },
     {
-        "id": 42,
+        "id": 45,
         "titulo": "Caídos del Mapa",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
