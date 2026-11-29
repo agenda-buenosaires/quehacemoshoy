@@ -81,7 +81,7 @@ def recolectar_paginas_web(urls: List[str]) -> str:
             resp = requests.get(lector_url, headers=headers, timeout=30)
             resp.raise_for_status()
 
-            texto_limpio = resp.text.strip()[:22000]
+            texto_limpio = resp.text.strip()[:8000]
             texto_total += f"\n--- FUENTE WEB ({url}) ---\n{texto_limpio}\n"
         except Exception as e:
             print(f"   [AVISO WEB] No se pudo leer {url}: {e}")
@@ -122,7 +122,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     if not os.environ.get("GEMINI_API_KEY"):
         raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
 
-    client = genai.Client(http_options={"timeout": 60})
+    client = genai.Client(http_options={"timeout": 180})
     fecha_actual = datetime.now().strftime("%Y-%m-%d")
 
     contenido = [
