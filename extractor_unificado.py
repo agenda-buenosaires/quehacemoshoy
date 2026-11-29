@@ -193,7 +193,29 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     ]
     response = None
 
-    for intento in range(1, 4):
+  for intento in range(1, 4):
         for modelo in modelos_a_probar:
             try:
                 print(f"   [IA] Intento {intento} - Analizando con {modelo}...")
+                response = client.models.generate_content(
+                    model=modelo,
+                    contents=contenido,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=ListaEventos,
+                        temperature=0.1,
+                    ),
+                )
+                break
+            except Exception as e:
+                print(f"   [AVISO IA] {modelo} no disponible ({e}), probando siguiente...")
+        if response is not None:
+            break
+        print("   [ESPERA] Reintentando en 15 segundos...")
+        time.sleep(15)
+
+    if response is None:
+        raise RuntimeError("Todos los modelos de Gemini fallaron tras 3 rondas de reintentos.")
+
+    resultado = json.loads(response.text)
+    return resultado.get("eventos", [])
