@@ -398,22 +398,6 @@
     },
     {
         "id": 26,
-        "titulo": "Semana de Sitges en Buenos Aires",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Villa Urquiza",
-        "lugar": "Centro Cultural 25 de Mayo (Av. Triunvirato 4444)",
-        "organizador": "Festivales GCBA",
-        "fecha": "2026-12-04",
-        "fechaTexto": "4 al 6 de diciembre",
-        "hora": "18:00 hs",
-        "precio": "Gratuito",
-        "reservaPrevia": true,
-        "urlReserva": "https://cc25.org/cine",
-        "descripcion": "Ciclo de cine fantástico internacional con proyecciones presentadas por autoridades del festival español de Sitges."
-    },
-    {
-        "id": 27,
         "titulo": "Fiesta del Queso Tandilero",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -430,7 +414,7 @@
         "descripcion": "Fiesta popular en cercanías del Parque Independencia que celebra la tradición quesera de Tandil con stands de venta de productos locales, clases de cocina, capacitaciones, sector de juegos infantiles, espectáculos musicales, patio de comidas y foodtrucks."
     },
     {
-        "id": 28,
+        "id": 27,
         "titulo": "D'gustar: Festival de Colectividades en Mercedes",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -447,21 +431,7 @@
         "descripcion": "Gran feria gastronómica con más de 30 puestos con platos típicos y sabores internacionales para disfrutar en familia. Habrá más de 30 shows en vivo durante el fin de semana largo, con los cierres de Las Guerreras K-pop, G Sony y El Súper Quinteto."
     },
     {
-        "id": 29,
-        "titulo": "Feria D'Gustar en Mercedes",
-        "categoria": "Gourmet",
-        "zona": "Zona Oeste",
-        "localidad": "Mercedes",
-        "lugar": "Centro Cultural La Trocha (Av. 40 y 25)",
-        "organizador": "Feria D'Gustar",
-        "fecha": "2026-12-05",
-        "fechaTexto": "5, 6, 7 y 8 de diciembre",
-        "hora": "13:00 hs",
-        "precio": "Gratuito",
-        "descripcion": "Festival de colectividades con más de 30 propuestas gastronómicas y shows en vivo para toda la familia."
-    },
-    {
-        "id": 30,
+        "id": 28,
         "titulo": "Recital de Diego Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -478,7 +448,7 @@
         "descripcion": "Concierto imperdible de Diego Torres repasando sus grandes éxitos en el estadio cubierto."
     },
     {
-        "id": 31,
+        "id": 29,
         "titulo": "Recital de Ángela Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -495,7 +465,7 @@
         "descripcion": "Presentación en vivo de Ángela Torres en doble fecha dentro de la agenda de diciembre."
     },
     {
-        "id": 32,
+        "id": 30,
         "titulo": "Fiesta La Mágica - Despedida del Año",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -512,7 +482,7 @@
         "descripcion": "Fiesta de cumbia al aire libre frente al río en Costanera Norte con shows en vivo y DJs residentes para cerrar el año."
     },
     {
-        "id": 33,
+        "id": 31,
         "titulo": "D'gustar: Fiesta de las Colectividades en Gral. Las Heras",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -529,7 +499,7 @@
         "descripcion": "Feria de las colectividades con comidas típicas del mundo, artesanos y espectáculos culturales. El escenario contará con artistas locales y los shows estelares de G Sony, Las Guerreras K-pop y Grupo Anaconda."
     },
     {
-        "id": 34,
+        "id": 32,
         "titulo": "Parque Navideño en Ituzaingó",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -546,21 +516,7 @@
         "descripcion": "Finde temático navideño con premiaciones deportivas, bandas en vivo, parque navideño, shows infantiles, personajes festivos y espacio de pausa sensorial."
     },
     {
-        "id": 35,
-        "titulo": "Fiesta de las Colectividades en Gral. Las Heras",
-        "categoria": "Gourmet",
-        "zona": "Zona Oeste",
-        "localidad": "General Las Heras",
-        "lugar": "Club Atlético San Miguel de Las Heras (C. Chaco 100)",
-        "organizador": "D’gustar Feria del Encuentro Cultural",
-        "fecha": "2026-12-12",
-        "fechaTexto": "12 y 13 de diciembre",
-        "hora": "13:00 hs",
-        "precio": "Gratuito",
-        "descripcion": "Festival con comidas del mundo, más de 30 propuestas gastronómicas, feria de emprendedores y shows en vivo de G Sony, Las Guerreras K-pop y Grupo Anaconda."
-    },
-    {
-        "id": 36,
+        "id": 33,
         "titulo": "Feria de Emprendedores y Voluntariado Lupita",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -577,7 +533,7 @@
         "descripcion": "Encuentro de fin de año con emprendedores creativos, actividades deportivas, gastronomía, música en vivo y atracciones familiares."
     },
     {
-        "id": 37,
+        "id": 34,
         "titulo": "Feria Ilustrada",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -591,21 +547,7 @@
         "descripcion": "Tercera y última edición del año con más de 100 stands de artistas, ilustraciones, stickers, cerámica y concurso de dibujo."
     },
     {
-        "id": 38,
-        "titulo": "Feria Ilustrada 3ra Edición",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Balvanera",
-        "lugar": "Colegio San José (Azcuénaga 158)",
-        "organizador": "Feria Ilustrada",
-        "fecha": "2026-12-13",
-        "fechaTexto": null,
-        "hora": "12:00 a 19:00 hs",
-        "precio": "Gratuito",
-        "descripcion": "Feria de ilustración, stickers y cerámicas con más de 100 stands de artistas, concursos de dibujo y música."
-    },
-    {
-        "id": 39,
+        "id": 35,
         "titulo": "Cine Bajo las Estrellas: Ciclo Ciencia Ficción",
         "categoria": "Entretenimiento",
         "zona": "Zona Norte",
@@ -622,7 +564,7 @@
         "descripcion": "Proyección al aire libre frente al río. Se recomienda traer reposera o manta."
     },
     {
-        "id": 40,
+        "id": 36,
         "titulo": "Feria Kawaii Edición Navideña",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -639,7 +581,7 @@
         "descripcion": "Edición especial navideña con más de 300 tiendas de indumentaria, accesorios, cosméticos, zona gastronómica oriental, desfiles, sorteos y actividades recreativas."
     },
     {
-        "id": 41,
+        "id": 37,
         "titulo": "Extremos",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -656,7 +598,7 @@
         "descripcion": "Thriller psicológico protagonizado por Silvia Kutika, Julia Zenko y Judith Gabbani sobre un enfrentamiento límite que pone a prueba la verdad, los prejuicios y la justicia."
     },
     {
-        "id": 42,
+        "id": 38,
         "titulo": "Pablo Angeli presenta \"Catarsis con Carmen\"",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -673,7 +615,7 @@
         "descripcion": "Show de humor y stand up de Pablo Angeli junto a su icónico personaje Carmen, con monólogos cómicos, ocurrencias familiares y participación del público."
     },
     {
-        "id": 43,
+        "id": 39,
         "titulo": "Fiesta Nacional de la Cebada Cervecera",
         "categoria": "Música y Recitales",
         "zona": "Zona Sur",
@@ -690,7 +632,7 @@
         "descripcion": "Celebración tradicional de cuatro jornadas a orillas de la laguna de Puan con recitales en vivo, jineteada, deportes náuticos, patio de comidas, feria de artesanos y zona de camping."
     },
     {
-        "id": 44,
+        "id": 40,
         "titulo": "El escritor de todas las cosas",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -707,7 +649,7 @@
         "descripcion": "Obra escrita y dirigida por Javier Daulte y protagonizada por Darío Grandinetti sobre el paso del tiempo, la memoria, los vínculos familiares y la necesidad de crear."
     },
     {
-        "id": 45,
+        "id": 41,
         "titulo": "El Jefe del Jefe",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -724,7 +666,7 @@
         "descripcion": "Comedia protagonizada por Diego Peretti y Federico D'Elía donde el dueño de una empresa contrata a un actor desocupado para hacerse pasar por el presidente ficticio de la compañía."
     },
     {
-        "id": 46,
+        "id": 42,
         "titulo": "Caídos del Mapa",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -741,3 +683,4 @@
         "descripcion": "Adaptación teatral musical con banda en vivo de la clásica novela juvenil de María Inés Falconi sobre cinco compañeros de escuela que se esconden en el sótano durante la clase de Geografía."
     }
 ]
+```[cite: 2]
