@@ -40,4 +40,3 @@ jobs:
             git commit -m "Actualizar agenda cultural ($(date -u +'%Y-%m-%d'))"
             git push
           fi
-```[cite: 1]
