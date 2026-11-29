@@ -20,10 +20,15 @@ from pydantic import BaseModel, Field
 # CARGA DE FUENTES DESDE fuentes.json
 # ==============================================================================
 def cargar_fuentes(ruta_fuentes: str = "fuentes.json") -> tuple[List[str], List[str]]:
+    """Lee el archivo de configuración JSON y separa páginas web y perfiles de Instagram."""
     archivo = Path(ruta_fuentes)
     if not archivo.exists():
         raise FileNotFoundError(f"No se encontró {ruta_fuentes} en el repositorio.")
-    data = json.loads(archivo.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(archivo.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"El archivo {ruta_fuentes} no tiene un JSON válido: {exc}") from exc
+
     paginas = data.get("paginas_web", [])
     instagrams = data.get("perfiles_instagram", [])
     return paginas, instagrams
@@ -81,9 +86,13 @@ class ListaEventos(BaseModel):
 # 2. MÓDULO A: RECOLECCIÓN DESDE PÁGINAS WEB
 # ==============================================================================
 def recolectar_paginas_web(urls: List[str]) -> str:
+    """Descarga y limpia texto relevante de las URLs configuradas."""
     texto_total = ""
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
     }
 
     for url in urls:
@@ -108,7 +117,8 @@ def recolectar_paginas_web(urls: List[str]) -> str:
 # 3. MÓDULO B: RECOLECCIÓN DESDE MÚLTIPLES INSTAGRAMS (VÍA APIFY)
 # ==============================================================================
 def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> List[dict]:
-    token = os.environ.get("APIFY_API_TOKEN")
+    """Obtiene los últimos posteos e imágenes de perfiles públicos mediante Apify."""
+    token = os.environ.get("APIFY_API_TOKEN", "").strip()
     if not token or not usuarios:
         if not token:
             print("   [AVISO IG] No hay APIFY_API_TOKEN configurado, se omite Instagram.")
@@ -119,32 +129,61 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
         for u in usuarios
     ]
 
-    print(f"   [IG] Consultando perfiles de Instagram: {usuarios_limpios}...")
-    client = ApifyClient(token)
-    run_input = {
-        "username": usuarios_limpios,
-        "resultsLimit": posts_por_perfil,
-    }
+    try:
+        print(f"   [IG] Consultando perfiles de Instagram: {usuarios_limpios}...")
+        client = ApifyClient(token)
+        run_input = {
+            "username": usuarios_limpios,
+            "resultsLimit": posts_por_perfil,
+        }
 
-    run = client.actor("apify/instagram-post-scraper").call(run_input=run_input)
-    posteos = []
-    for item in client.dataset(run.default_dataset_id).iterate_items():
-        posteos.append({
-            "usuario": item.get("ownerUsername", ""),
-            "texto": item.get("caption", ""),
-            "imagen_url": item.get("displayUrl", ""),
-        })
-    return posteos
+        run = client.actor("apify/instagram-post-scraper").call(run_input=run_input)
+        posteos = []
+        for item in client.dataset(run.default_dataset_id).iterate_items():
+            posteos.append({
+                "usuario": item.get("ownerUsername", ""),
+                "texto": item.get("caption", ""),
+                "imagen_url": item.get("displayUrl", ""),
+            })
+        return posteos
+    except Exception as e:
+        print(f"   [AVISO IG] Error consultando Apify: {e}")
+        return []
+
+
+# ==============================================================================
+# INICIALIZACIÓN ROBUSTA DEL CLIENTE DE GEMINI (SOPORTE AIza... Y AQ.Ab8R...)
+# ==============================================================================
+def crear_cliente_gemini() -> genai.Client:
+    """
+    Crea el cliente de google-genai manejando tanto claves API clásicas (AIza...)
+    como credenciales generadas con formato AQ.Ab8R... / token OAuth.
+    """
+    raw_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not raw_key:
+        raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
+
+    # Si es una clave estándar de API (AIza...), el SDK la usa directamente.
+    if raw_key.startswith("AIza"):
+        return genai.Client(api_key=raw_key)
+
+    # Si empieza con AQ. o ya29. (formato nuevo / token de acceso), probamos primero
+    # vía api_key (SDK actualizado) y dejamos listo el fallback con Credentials.
+    try:
+        return genai.Client(api_key=raw_key)
+    except Exception:
+        from google.oauth2.credentials import Credentials
+
+        creds = Credentials(token=raw_key)
+        return genai.Client(credentials=creds)
 
 
 # ==============================================================================
 # 4. MÓDULO C: INTELIGENCIA ARTIFICIAL UNIFICADA CON REINTENTOS Y OPTIMIZACIÓN
 # ==============================================================================
 def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[dict]:
-    if not os.environ.get("GEMINI_API_KEY"):
-        raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
-
-    client = genai.Client()
+    """Envía el contenido web e imágenes/textos de Instagram a Gemini para estructurar eventos."""
+    client = crear_cliente_gemini()
     fecha_actual = datetime.now().strftime("%Y-%m-%d")
 
     contenido = [
@@ -192,6 +231,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         "gemini-2.5-pro",
     ]
     response = None
+    ultimo_error = None
 
     for intento in range(1, 4):
         for modelo in modelos_a_probar:
@@ -208,6 +248,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
                 )
                 break
             except Exception as e:
+                ultimo_error = e
                 print(f"   [AVISO IA] {modelo} no disponible ({e}), probando siguiente...")
         if response is not None:
             break
@@ -215,22 +256,29 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         time.sleep(15)
 
     if response is None:
-        raise RuntimeError("Todos los modelos de Gemini fallaron tras 3 rondas de reintentos.")
+        raise RuntimeError(
+            f"Todos los modelos de Gemini fallaron tras 3 rondas de reintentos. Último error: {ultimo_error}"
+        )
 
-    resultado = json.loads(response.text)
-    return resultado.get("eventos", [])
+    try:
+        resultado = json.loads(response.text or "{}")
+        return resultado.get("eventos", [])
+    except json.JSONDecodeError as e:
+        raise RuntimeError(f"La respuesta de Gemini no pudo parsearse como JSON: {e}") from e
 
 
 # ==============================================================================
 # 5. VALIDACIÓN DE CALIDAD Y SINCRONIZACIÓN DE eventos.json
 # ==============================================================================
 def normalizar_texto(texto: str) -> str:
+    """Normaliza cadenas eliminando tildes, mayúsculas y espacios extra."""
     texto = unicodedata.normalize("NFD", (texto or "").lower().strip())
     texto = "".join(c for c in texto if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", texto)
 
 
 def es_evento_valido(ev: dict) -> bool:
+    """Filtra eventos con sedes múltiples, sin lugar válido o pagos sin link de compra."""
     lugar = normalizar_texto(ev.get("lugar", ""))
     titulo = normalizar_texto(ev.get("titulo", ""))
     precio = normalizar_texto(ev.get("precio", ""))
@@ -239,7 +287,6 @@ def es_evento_valido(ev: dict) -> bool:
     if not lugar:
         return False
 
-    # Descartar sedes múltiples o genéricas
     patrones_invalidos = [
         "distintos espacios",
         "distintos puntos",
@@ -252,11 +299,9 @@ def es_evento_valido(ev: dict) -> bool:
     if any(p in lugar for p in patrones_invalidos):
         return False
 
-    # Descartar Estadio Monumental / River Plate
     if "monumental" in lugar or "river plate" in lugar or "cancha de river" in lugar:
         return False
 
-    # Normalizar URLs conocidas
     if "movistar arena" in lugar and not url_compra:
         ev["urlCompra"] = "https://www.movistararena.com.ar/shows"
         url_compra = ev["urlCompra"]
@@ -264,7 +309,6 @@ def es_evento_valido(ev: dict) -> bool:
         ev["urlCompra"] = "https://www.cckonex.org/agenda/"
         url_compra = ev["urlCompra"]
 
-    # Descartar eventos pagos sin enlace externo de compra
     es_gratis = any(k in precio for k in ["gratuito", "entrada libre", "consumicion"])
     if not es_gratis and not url_compra.startswith("http"):
         return False
@@ -273,6 +317,7 @@ def es_evento_valido(ev: dict) -> bool:
 
 
 def clave_deduplicacion(ev: dict) -> tuple:
+    """Genera una clave única aproximada por fecha, localidad y lugar principal."""
     fecha = ev.get("fecha", "")
     localidad = normalizar_texto(ev.get("localidad", ""))
     lugar_base = normalizar_texto(ev.get("lugar", "").split("(")[0].split(",")[0])
@@ -280,10 +325,15 @@ def clave_deduplicacion(ev: dict) -> tuple:
 
 
 def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "eventos.json") -> List[dict]:
+    """Combina eventos vigentes con nuevos eventos, elimina vencidos/duplicados y reindexa IDs."""
     archivo = Path(ruta_json)
     existentes = []
     if archivo.exists():
-        existentes = json.loads(archivo.read_text(encoding="utf-8"))
+        try:
+            existentes = json.loads(archivo.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            print(f"   [AVISO] {ruta_json} estaba vacío o corrupto; se iniciará una lista nueva.")
+            existentes = []
 
     fecha_hoy = datetime.now().strftime("%Y-%m-%d")
 
