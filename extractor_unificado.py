@@ -210,10 +210,80 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     return eventos_raw
 
 
+PALABRAS_VACIAS = {
+    "de", "del", "la", "las", "el", "los", "en", "y", "e", "a", "al",
+    "por", "para", "con", "sin", "un", "una", "unos", "unas", "edicion",
+    "festival", "feria", "fiesta", "ciclo", "show", "encuentro", "evento",
+    "caba", "buenos", "aires"
+}
+
+
 def normalizar_texto(texto: str) -> str:
     texto = unicodedata.normalize("NFD", (texto or "").lower().strip())
     texto = "".join(c for c in texto if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", texto)
+
+
+def normalizar_lugar_base(lugar: str, localidad: str = "") -> str:
+    base = (lugar or "").split("(")[0]
+    base = re.sub(r"\b(c\.?\s*c\.?|c\.c)\b", "centro cultural", base.lower())
+    base_norm = normalizar_texto(base)
+    if localidad:
+        loc_norm = normalizar_texto(localidad)
+        base_norm = re.sub(rf",?\s*{re.escape(loc_norm)}$", "", base_norm)
+    else:
+        base_norm = base_norm.split(",")[0]
+    return re.sub(r"[^a-z0-9\s]", " ", base_norm).strip()
+
+
+def tokens_clave_titulo(titulo: str) -> set[str]:
+    limpio = re.sub(r"[^a-z0-9\s]", " ", normalizar_texto(titulo))
+    return {
+        tok for tok in limpio.split()
+        if len(tok) > 2 and tok not in PALABRAS_VACIAS and not tok.isdigit()
+    }
+
+
+def son_mismo_evento(ev_a: dict, ev_b: dict) -> bool:
+    fecha_a = ev_a.get("fecha", "")
+    fecha_b = ev_b.get("fecha", "")
+    if not fecha_a or fecha_a != fecha_b:
+        return False
+
+    loc_a = normalizar_texto(ev_a.get("localidad", ""))
+    loc_b = normalizar_texto(ev_b.get("localidad", ""))
+    # Solo descartamos coincidencia si ambos tienen localidad distinta y ninguno es "caba" genérico
+    if loc_a and loc_b and loc_a != loc_b and "caba" not in (loc_a, loc_b):
+        return False
+
+    lugar_a = normalizar_lugar_base(ev_a.get("lugar", ""), ev_a.get("localidad", ""))
+    lugar_b = normalizar_lugar_base(ev_b.get("lugar", ""), ev_b.get("localidad", ""))
+    mismo_lugar = bool(
+        lugar_a and lugar_b and (lugar_a == lugar_b or lugar_a in lugar_b or lugar_b in lugar_a)
+    )
+
+    tok_a = tokens_clave_titulo(ev_a.get("titulo", ""))
+    tok_b = tokens_clave_titulo(ev_b.get("titulo", ""))
+    interseccion = tok_a & tok_b
+
+    if mismo_lugar and len(interseccion) >= 1:
+        return True
+
+    if len(interseccion) >= 2:
+        return True
+
+    return False
+
+
+def puntaje_completitud(ev: dict) -> int:
+    puntaje = len((ev.get("descripcion") or ""))
+    if ev.get("urlCompra"):
+        puntaje += 100
+    if ev.get("urlReserva"):
+        puntaje += 100
+    if ev.get("fechaTexto"):
+        puntaje += 30
+    return puntaje
 
 
 def es_evento_valido(ev: dict) -> bool:
@@ -254,13 +324,6 @@ def es_evento_valido(ev: dict) -> bool:
     return True
 
 
-def clave_deduplicacion(ev: dict) -> tuple:
-    fecha = ev.get("fecha", "")
-    localidad = normalizar_texto(ev.get("localidad", ""))
-    lugar_base = normalizar_texto(ev.get("lugar", "").split("(")[0].split(",")[0])
-    return (fecha, localidad, lugar_base)
-
-
 def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "eventos.json") -> List[dict]:
     archivo = Path(ruta_json)
     existentes = []
@@ -279,9 +342,13 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
         if isinstance(ev, dict) and ev.get("fecha", "") >= fecha_hoy and es_evento_valido(ev)
     ]
 
-    vistos_clave = {clave_deduplicacion(ev) for ev in vigentes}
-    vistos_titulo = {(normalizar_texto(ev.get("titulo", "")), ev.get("fecha", "")) for ev in vigentes}
-    combinados = list(vigentes)
+    combinados: List[dict] = []
+    for ev in vigentes:
+        duplicado_idx = next((i for i, actual in enumerate(combinados) if son_mismo_evento(actual, ev)), None)
+        if duplicado_idx is None:
+            combinados.append(ev)
+        elif puntaje_completitud(ev) > puntaje_completitud(combinados[duplicado_idx]):
+            combinados[duplicado_idx] = ev
 
     agregados = 0
     for ev in nuevos_eventos:
@@ -293,13 +360,13 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
         if not es_evento_valido(ev):
             print(f"   [DESCARTADO FILTRO] {ev.get('titulo')} ({ev.get('lugar')})")
             continue
-        c_lugar = clave_deduplicacion(ev)
-        c_titulo = (normalizar_texto(ev.get("titulo", "")), ev.get("fecha", ""))
-        if c_lugar not in vistos_clave and c_titulo not in vistos_titulo:
-            vistos_clave.add(c_lugar)
-            vistos_titulo.add(c_titulo)
+
+        duplicado_idx = next((i for i, actual in enumerate(combinados) if son_mismo_evento(actual, ev)), None)
+        if duplicado_idx is None:
             combinados.append(ev)
             agregados += 1
+        elif puntaje_completitud(ev) > puntaje_completitud(combinados[duplicado_idx]):
+            combinados[duplicado_idx] = ev
 
     combinados.sort(key=lambda e: e.get("fecha", "9999-12-31"))
     for idx, ev in enumerate(combinados, start=1):
