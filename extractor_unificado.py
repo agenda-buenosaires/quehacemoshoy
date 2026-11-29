@@ -16,9 +16,6 @@ from PIL import Image
 from pydantic import BaseModel, Field
 
 
-# ==============================================================================
-# CARGA DE FUENTES DESDE fuentes.json
-# ==============================================================================
 def cargar_fuentes(ruta_fuentes: str = "fuentes.json") -> tuple[List[str], List[str]]:
     archivo = Path(ruta_fuentes)
     if not archivo.exists():
@@ -29,9 +26,6 @@ def cargar_fuentes(ruta_fuentes: str = "fuentes.json") -> tuple[List[str], List[
     return paginas, instagrams
 
 
-# ==============================================================================
-# 1. ESQUEMA ESTRICTO COMPATIBLE CON INDEX.HTML
-# ==============================================================================
 class EventoCultural(BaseModel):
     id: int = Field(description="Número identificador único y correlativo")
     titulo: str = Field(description="Nombre oficial del evento o feria")
@@ -77,9 +71,6 @@ class ListaEventos(BaseModel):
     eventos: List[EventoCultural]
 
 
-# ==============================================================================
-# 2. MÓDULO A: RECOLECCIÓN DESDE PÁGINAS WEB
-# ==============================================================================
 def recolectar_paginas_web(urls: List[str]) -> str:
     texto_total = ""
     headers = {
@@ -104,9 +95,6 @@ def recolectar_paginas_web(urls: List[str]) -> str:
     return texto_total
 
 
-# ==============================================================================
-# 3. MÓDULO B: RECOLECCIÓN DESDE MÚLTIPLES INSTAGRAMS (VÍA APIFY)
-# ==============================================================================
 def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> List[dict]:
     token = os.environ.get("APIFY_API_TOKEN")
     if not token or not usuarios:
@@ -137,9 +125,6 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
     return posteos
 
 
-# ==============================================================================
-# 4. MÓDULO C: INTELIGENCIA ARTIFICIAL UNIFICADA CON REINTENTOS Y OPTIMIZACIÓN
-# ==============================================================================
 def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[dict]:
     if not os.environ.get("GEMINI_API_KEY"):
         raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
@@ -193,7 +178,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     ]
     response = None
 
-  for intento in range(1, 4):
+    for intento in range(1, 4):
         for modelo in modelos_a_probar:
             try:
                 print(f"   [IA] Intento {intento} - Analizando con {modelo}...")
@@ -219,3 +204,109 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
 
     resultado = json.loads(response.text)
     return resultado.get("eventos", [])
+
+
+def normalizar_texto(texto: str) -> str:
+    texto = unicodedata.normalize("NFD", (texto or "").lower().strip())
+    texto = "".join(c for c in texto if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", texto)
+
+
+def es_evento_valido(ev: dict) -> bool:
+    lugar = normalizar_texto(ev.get("lugar", ""))
+    titulo = normalizar_texto(ev.get("titulo", ""))
+    precio = normalizar_texto(ev.get("precio", ""))
+    url_compra = (ev.get("urlCompra") or "").strip()
+
+    if not lugar:
+        return False
+
+    patrones_invalidos = [
+        "distintos espacios",
+        "distintos puntos",
+        "varios espacios",
+        "varias sedes",
+        "mas de 15 sedes",
+        "playas y pista",
+        "playon municipal, teatro",
+    ]
+    if any(p in lugar for p in patrones_invalidos):
+        return False
+
+    if "monumental" in lugar or "river plate" in lugar or "cancha de river" in lugar:
+        return False
+
+    if "movistar arena" in lugar and not url_compra:
+        ev["urlCompra"] = "https://www.movistararena.com.ar/shows"
+        url_compra = ev["urlCompra"]
+    elif "konex" in lugar and not url_compra and "gratuito" not in precio:
+        ev["urlCompra"] = "https://www.cckonex.org/agenda/"
+        url_compra = ev["urlCompra"]
+
+    es_gratis = any(k in precio for k in ["gratuito", "entrada libre", "consumicion"])
+    if not es_gratis and not url_compra.startswith("http"):
+        return False
+
+    return bool(titulo)
+
+
+def clave_deduplicacion(ev: dict) -> tuple:
+    fecha = ev.get("fecha", "")
+    localidad = normalizar_texto(ev.get("localidad", ""))
+    lugar_base = normalizar_texto(ev.get("lugar", "").split("(")[0].split(",")[0])
+    return (fecha, localidad, lugar_base)
+
+
+def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "eventos.json") -> List[dict]:
+    archivo = Path(ruta_json)
+    existentes = []
+    if archivo.exists():
+        existentes = json.loads(archivo.read_text(encoding="utf-8"))
+
+    fecha_hoy = datetime.now().strftime("%Y-%m-%d")
+
+    vigentes = [
+        ev for ev in existentes
+        if ev.get("fecha", "") >= fecha_hoy and es_evento_valido(ev)
+    ]
+
+    vistos_clave = {clave_deduplicacion(ev) for ev in vigentes}
+    vistos_titulo = {(normalizar_texto(ev.get("titulo", "")), ev.get("fecha", "")) for ev in vigentes}
+    combinados = list(vigentes)
+
+    agregados = 0
+    for ev in nuevos_eventos:
+        if ev.get("fecha", "") < fecha_hoy or not es_evento_valido(ev):
+            continue
+        c_lugar = clave_deduplicacion(ev)
+        c_titulo = (normalizar_texto(ev.get("titulo", "")), ev.get("fecha", ""))
+        if c_lugar not in vistos_clave and c_titulo not in vistos_titulo:
+            vistos_clave.add(c_lugar)
+            vistos_titulo.add(c_titulo)
+            combinados.append(ev)
+            agregados += 1
+
+    combinados.sort(key=lambda e: e["fecha"])
+    for idx, ev in enumerate(combinados, start=1):
+        ev["id"] = idx
+
+    archivo.write_text(json.dumps(combinados, ensure_ascii=False, indent=4), encoding="utf-8")
+    print(f"[OK] Se agregaron {agregados} eventos nuevos. Total vigentes: {len(combinados)}.")
+    return combinados
+
+
+if __name__ == "__main__":
+    print("0. Cargando fuentes desde fuentes.json...")
+    paginas_web, perfiles_ig = cargar_fuentes("fuentes.json")
+
+    print("1. Recolectando datos de páginas web...")
+    datos_web = recolectar_paginas_web(paginas_web)
+
+    print("2. Recolectando datos e imágenes de perfiles de Instagram...")
+    datos_ig = recolectar_instagrams(perfiles_ig, posts_por_perfil=3)
+
+    print("3. Estructurando toda la información con Gemini AI...")
+    eventos_detectados = procesar_todo_con_gemini(datos_web, datos_ig)
+
+    print("4. Actualizando eventos.json automáticamente...")
+    actualizar_json_historico(eventos_detectados, "eventos.json")
