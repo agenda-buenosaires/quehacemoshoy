@@ -40,6 +40,3 @@ jobs:
             git commit -m "Actualizar agenda cultural ($(date -u +'%Y-%m-%d'))"
             git push
           fi
-```[cite: 1]
-
-<FollowUp label="¿Querés que te explique paso a paso qué hace cada bloque de este archivo YAML?" query="Sí, explicame paso a paso qué hace cada sección de este archivo actualizar.yml."/>
