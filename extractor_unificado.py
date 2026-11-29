@@ -116,9 +116,7 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
             "username": usuarios_limpios,
             "resultsLimit": posts_por_perfil,
         }
-        run = client.actor("apify/instagram-post-scraper").call(
-            run_input=run_input, timeout_secs=120
-        )
+        run = client.actor("apify/instagram-post-scraper").call(run_input=run_input)
         posteos = []
         for item in client.dataset(run.default_dataset_id).iterate_items():
             posteos.append({
@@ -151,7 +149,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
 
         Reglas obligatorias:
         - Extraé únicamente eventos vigentes o próximos (desde {fecha_actual} en adelante) que pertenezcan exclusivamente a las fuentes entregadas. Ignorá sorteos, saludos o eventos ya pasados.
-        - Descartá eventos que no tengan una sede única y específica (por ejemplo, "distintos espacios" o "más de 15 sedes").
+        - Descartá eventos que no tengan una sede única y específica (por ejemplo, si dicen "distintos espacios" o "más de 15 sedes").
         - Descartá eventos realizados en el Estadio Monumental / River Plate.
         - Si un evento es pago, incluí el enlace externo de compra en 'urlCompra' (si es en Movistar Arena, usá https://www.movistararena.com.ar/shows; si es en Ciudad Cultural Konex, usá https://www.cckonex.org/agenda/; si no aparece enlace directo a ticketera en la fuente, usá https://turismo.buenosaires.gob.ar/es/eventos).
         - Incluí siempre la dirección con calle y altura entre paréntesis en el campo 'lugar' cuando esté disponible.
@@ -172,8 +170,8 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
             )
 
     modelos_a_probar = [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-3.5-flash-lite",
     ]
     response = None
 
