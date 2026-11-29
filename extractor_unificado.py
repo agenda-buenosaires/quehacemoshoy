@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import List, Literal, Optional
 import requests
 from apify_client import ApifyClient
+from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -18,9 +19,7 @@ def cargar_fuentes(ruta_fuentes: str = "fuentes.json") -> tuple[List[str], List[
     if not archivo.exists():
         raise FileNotFoundError(f"No se encontró {ruta_fuentes} en el repositorio.")
     data = json.loads(archivo.read_text(encoding="utf-8"))
-    paginas = data.get("paginas_web", [])
-    instagrams = data.get("perfiles_instagram", [])
-    return paginas, instagrams
+    return data.get("paginas_web", []), data.get("perfiles_instagram", [])
 
 
 class EventoCultural(BaseModel):
@@ -75,16 +74,25 @@ def recolectar_paginas_web(urls: List[str]) -> str:
     }
 
     for url in urls:
+        texto_limpio = ""
         try:
             print(f"   [WEB] Leyendo: {url}")
-            lector_url = f"https://r.jina.ai/{url}"
-            resp = requests.get(lector_url, headers=headers, timeout=30)
+            resp = requests.get(f"https://r.jina.ai/{url}", headers=headers, timeout=20)
             resp.raise_for_status()
+            texto_limpio = resp.text.strip()[:7500]
+        except Exception:
+            try:
+                resp = requests.get(url, headers=headers, timeout=15)
+                resp.raise_for_status()
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for tag in soup(["script", "style", "nav", "footer", "header"]):
+                    tag.decompose()
+                texto_limpio = soup.get_text(separator="\n", strip=True)[:7500]
+            except Exception as e:
+                print(f"   [AVISO WEB] No se pudo leer {url}: {e}")
 
-            texto_limpio = resp.text.strip()[:8000]
+        if texto_limpio:
             texto_total += f"\n--- FUENTE WEB ({url}) ---\n{texto_limpio}\n"
-        except Exception as e:
-            print(f"   [AVISO WEB] No se pudo leer {url}: {e}")
 
     return texto_total
 
@@ -101,44 +109,52 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
         for u in usuarios
     ]
 
-    print(f"   [IG] Consultando perfiles de Instagram: {usuarios_limpios}...")
-    client = ApifyClient(token)
-    run_input = {
-        "username": usuarios_limpios,
-        "resultsLimit": posts_por_perfil,
-    }
-
-    run = client.actor("apify/instagram-post-scraper").call(run_input=run_input)
-    posteos = []
-    for item in client.dataset(run.default_dataset_id).iterate_items():
-        posteos.append({
-            "usuario": item.get("ownerUsername", ""),
-            "texto": item.get("caption", ""),
-        })
-    return posteos
+    try:
+        print(f"   [IG] Consultando perfiles de Instagram: {usuarios_limpios}...")
+        client = ApifyClient(token)
+        run_input = {
+            "username": usuarios_limpios,
+            "resultsLimit": posts_por_perfil,
+        }
+        run = client.actor("apify/instagram-post-scraper").call(
+            run_input=run_input, timeout_secs=120
+        )
+        posteos = []
+        for item in client.dataset(run.default_dataset_id).iterate_items():
+            posteos.append({
+                "usuario": item.get("ownerUsername", ""),
+                "texto": item.get("caption", ""),
+            })
+        return posteos
+    except Exception as e:
+        print(f"   [AVISO IG] Error consultando Apify, se continúa solo con webs: {e}")
+        return []
 
 
 def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[dict]:
-    if not os.environ.get("GEMINI_API_KEY"):
-        raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError("Falta configurar GEMINI_API_KEY en Settings > Secrets > Actions.")
 
-    client = genai.Client(http_options={"timeout": 180})
+    if not texto_webs.strip() and not posteos_ig:
+        print("   [AVISO] No se recolectó contenido nuevo de ninguna fuente.")
+        return []
+
+    client = genai.Client(api_key=api_key, http_options={"timeout": 150000})
     fecha_actual = datetime.now().strftime("%Y-%m-%d")
 
     contenido = [
         f"""
         Sos un sistema de extracción y estructuración de datos culturales de Buenos Aires y CABA.
         La fecha actual de referencia es {fecha_actual}.
-        Vas a recibir información de DOS tipos de fuentes:
-        1) Texto extraído de páginas web culturales y turísticas.
-        2) Posteos de Instagram (texto del caption) de ferias y agendas locales.
+        Vas a recibir información de páginas web culturales y posteos de Instagram.
 
         Reglas obligatorias:
         - Extraé únicamente eventos vigentes o próximos (desde {fecha_actual} en adelante) que pertenezcan exclusivamente a las fuentes entregadas. Ignorá sorteos, saludos o eventos ya pasados.
-        - Descartá eventos que no tengan una sede única y específica (por ejemplo, si dicen "distintos espacios físicos de la ciudad" o "más de 15 sedes").
+        - Descartá eventos que no tengan una sede única y específica (por ejemplo, "distintos espacios" o "más de 15 sedes").
         - Descartá eventos realizados en el Estadio Monumental / River Plate.
         - Si un evento es pago, incluí el enlace externo de compra en 'urlCompra' (si es en Movistar Arena, usá https://www.movistararena.com.ar/shows; si es en Ciudad Cultural Konex, usá https://www.cckonex.org/agenda/; si no aparece enlace directo a ticketera en la fuente, usá https://turismo.buenosaires.gob.ar/es/eventos).
-        - Incluí siempre la dirección con calle y altura entre paréntesis en el campo 'lugar' cuando esté disponible, para que funcione perfecto en Google Maps.
+        - Incluí siempre la dirección con calle y altura entre paréntesis en el campo 'lugar' cuando esté disponible.
         - Inferí correctamente la 'zona' (Zona Oeste, Zona Sur, Zona Norte o CABA) según la localidad o barrio (ej. Mercedes y General Las Heras pertenecen a Zona Oeste).
         - Asigná una de las 5 categorías permitidas.
         - Formateá 'fecha' como YYYY-MM-DD.
@@ -152,13 +168,12 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     for i, post in enumerate(posteos_ig, start=1):
         if post.get("texto"):
             contenido.append(
-                f"\n=== POST INSTAGRAM #{i} (@{post['usuario']}) ===\nTexto: {post['texto']}\n"
+                f"\n=== POST INSTAGRAM #{i} (@{post['usuario']}) ===\nTexto: {post['texto'][:1500]}\n"
             )
 
     modelos_a_probar = [
-        "gemini-3.8-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-pro-preview",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
     ]
     response = None
 
@@ -177,14 +192,14 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
                 )
                 break
             except Exception as e:
-                print(f"   [AVISO IA] {modelo} no disponible ({e}), probando siguiente...")
+                print(f"   [AVISO IA] {modelo} falló ({e}), probando siguiente...")
         if response is not None:
             break
         print("   [ESPERA] Reintentando en 10 segundos...")
         time.sleep(10)
 
     if response is None:
-        raise RuntimeError("Todos los modelos de Gemini fallaron tras los reintentos.")
+        raise RuntimeError("No se pudo obtener respuesta de Gemini tras los reintentos.")
 
     resultado = json.loads(response.text)
     return resultado.get("eventos", [])
@@ -202,7 +217,7 @@ def es_evento_valido(ev: dict) -> bool:
     precio = normalizar_texto(ev.get("precio", ""))
     url_compra = (ev.get("urlCompra") or "").strip()
 
-    if not lugar:
+    if not lugar or not titulo:
         return False
 
     patrones_invalidos = [
@@ -231,7 +246,7 @@ def es_evento_valido(ev: dict) -> bool:
     if not es_gratis and not url_compra.startswith("http"):
         ev["urlCompra"] = "https://turismo.buenosaires.gob.ar/es/eventos"
 
-    return bool(titulo)
+    return True
 
 
 def clave_deduplicacion(ev: dict) -> tuple:
@@ -245,13 +260,18 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
     archivo = Path(ruta_json)
     existentes = []
     if archivo.exists():
-        existentes = json.loads(archivo.read_text(encoding="utf-8"))
+        try:
+            contenido_actual = archivo.read_text(encoding="utf-8").strip()
+            if contenido_actual:
+                existentes = json.loads(contenido_actual)
+        except Exception:
+            existentes = []
 
     fecha_hoy = datetime.now().strftime("%Y-%m-%d")
 
     vigentes = [
         ev for ev in existentes
-        if ev.get("fecha", "") >= fecha_hoy and es_evento_valido(ev)
+        if isinstance(ev, dict) and ev.get("fecha", "") >= fecha_hoy and es_evento_valido(ev)
     ]
 
     vistos_clave = {clave_deduplicacion(ev) for ev in vigentes}
@@ -260,7 +280,7 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
 
     agregados = 0
     for ev in nuevos_eventos:
-        if ev.get("fecha", "") < fecha_hoy or not es_evento_valido(ev):
+        if not isinstance(ev, dict) or ev.get("fecha", "") < fecha_hoy or not es_evento_valido(ev):
             continue
         c_lugar = clave_deduplicacion(ev)
         c_titulo = (normalizar_texto(ev.get("titulo", "")), ev.get("fecha", ""))
@@ -270,7 +290,7 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
             combinados.append(ev)
             agregados += 1
 
-    combinados.sort(key=lambda e: e["fecha"])
+    combinados.sort(key=lambda e: e.get("fecha", "9999-12-31"))
     for idx, ev in enumerate(combinados, start=1):
         ev["id"] = idx
 
