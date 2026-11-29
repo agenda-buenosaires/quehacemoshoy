@@ -4,15 +4,12 @@ import re
 import time
 import unicodedata
 from datetime import datetime
-from io import BytesIO
 from pathlib import Path
 from typing import List, Literal, Optional
 import requests
 from apify_client import ApifyClient
-from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
-from PIL import Image
 from pydantic import BaseModel, Field
 
 
@@ -54,7 +51,7 @@ class EventoCultural(BaseModel):
         description="Costo de entrada (ej. 'Gratuito', 'Entrada Libre', 'Pago (desde $15.000)')"
     )
     urlCompra: Optional[str] = Field(
-        default=None, description="Enlace de compra si es un evento pago y aparece en la fuente"
+        default=None, description="Enlace de compra o información si es un evento pago"
     )
     reservaPrevia: Optional[bool] = Field(
         default=False, description="True si es gratuito pero requiere reserva previa"
@@ -80,14 +77,11 @@ def recolectar_paginas_web(urls: List[str]) -> str:
     for url in urls:
         try:
             print(f"   [WEB] Leyendo: {url}")
-            resp = requests.get(url, headers=headers, timeout=20)
+            lector_url = f"https://r.jina.ai/{url}"
+            resp = requests.get(lector_url, headers=headers, timeout=30)
             resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
 
-            for tag in soup(["script", "style", "nav", "footer", "header"]):
-                tag.decompose()
-
-            texto_limpio = soup.get_text(separator="\n", strip=True)[:18000]
+            texto_limpio = resp.text.strip()[:22000]
             texto_total += f"\n--- FUENTE WEB ({url}) ---\n{texto_limpio}\n"
         except Exception as e:
             print(f"   [AVISO WEB] No se pudo leer {url}: {e}")
@@ -120,7 +114,6 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
         posteos.append({
             "usuario": item.get("ownerUsername", ""),
             "texto": item.get("caption", ""),
-            "imagen_url": item.get("displayUrl", ""),
         })
     return posteos
 
@@ -129,7 +122,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     if not os.environ.get("GEMINI_API_KEY"):
         raise ValueError("Falta configurar la variable de entorno GEMINI_API_KEY.")
 
-    client = genai.Client()
+    client = genai.Client(http_options={"timeout": 60})
     fecha_actual = datetime.now().strftime("%Y-%m-%d")
 
     contenido = [
@@ -138,14 +131,13 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         La fecha actual de referencia es {fecha_actual}.
         Vas a recibir información de DOS tipos de fuentes:
         1) Texto extraído de páginas web culturales y turísticas.
-        2) Posteos de Instagram (texto + imagen del flyer) de ferias y agendas locales.
+        2) Posteos de Instagram (texto del caption) de ferias y agendas locales.
 
         Reglas obligatorias:
         - Extraé únicamente eventos vigentes o próximos (desde {fecha_actual} en adelante) que pertenezcan exclusivamente a las fuentes entregadas. Ignorá sorteos, saludos o eventos ya pasados.
         - Descartá eventos que no tengan una sede única y específica (por ejemplo, si dicen "distintos espacios físicos de la ciudad" o "más de 15 sedes").
         - Descartá eventos realizados en el Estadio Monumental / River Plate.
-        - Si un evento es pago, incluí siempre el enlace externo de compra en 'urlCompra' (si es en Movistar Arena, usá https://www.movistararena.com.ar/shows; si es en Ciudad Cultural Konex, usá https://www.cckonex.org/agenda/). Si es pago y no tiene enlace de compra disponible, no lo incluyas.
-        - En los posteos de Instagram, leé con mucha atención lo que dice DENTRO DE LA IMAGEN del flyer (allí suelen estar la plaza, dirección exacta, localidad y fechas).
+        - Si un evento es pago, incluí el enlace externo de compra en 'urlCompra' (si es en Movistar Arena, usá https://www.movistararena.com.ar/shows; si es en Ciudad Cultural Konex, usá https://www.cckonex.org/agenda/; si no aparece enlace directo a ticketera en la fuente, usá https://turismo.buenosaires.gob.ar/es/eventos).
         - Incluí siempre la dirección con calle y altura entre paréntesis en el campo 'lugar' cuando esté disponible, para que funcione perfecto en Google Maps.
         - Inferí correctamente la 'zona' (Zona Oeste, Zona Sur, Zona Norte o CABA) según la localidad o barrio (ej. Mercedes y General Las Heras pertenecen a Zona Oeste).
         - Asigná una de las 5 categorías permitidas.
@@ -158,18 +150,10 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         contenido.append(f"\n=== CONTENIDO DE PÁGINAS WEB ===\n{texto_webs}")
 
     for i, post in enumerate(posteos_ig, start=1):
-        contenido.append(
-            f"\n=== POST INSTAGRAM #{i} (@{post['usuario']}) ===\nTexto: {post['texto']}\n"
-        )
-        if post["imagen_url"]:
-            try:
-                img_resp = requests.get(post["imagen_url"], timeout=10)
-                if img_resp.status_code == 200:
-                    img = Image.open(BytesIO(img_resp.content))
-                    img.thumbnail((800, 800))
-                    contenido.append(img)
-            except Exception as e:
-                print(f"   [AVISO] No se pudo descargar imagen de @{post['usuario']}: {e}")
+        if post.get("texto"):
+            contenido.append(
+                f"\n=== POST INSTAGRAM #{i} (@{post['usuario']}) ===\nTexto: {post['texto']}\n"
+            )
 
     modelos_a_probar = [
         "gemini-3.8-flash",
@@ -178,7 +162,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
     ]
     response = None
 
-    for intento in range(1, 4):
+    for intento in range(1, 3):
         for modelo in modelos_a_probar:
             try:
                 print(f"   [IA] Intento {intento} - Analizando con {modelo}...")
@@ -196,11 +180,11 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
                 print(f"   [AVISO IA] {modelo} no disponible ({e}), probando siguiente...")
         if response is not None:
             break
-        print("   [ESPERA] Reintentando en 15 segundos...")
-        time.sleep(15)
+        print("   [ESPERA] Reintentando en 10 segundos...")
+        time.sleep(10)
 
     if response is None:
-        raise RuntimeError("Todos los modelos de Gemini fallaron tras 3 rondas de reintentos.")
+        raise RuntimeError("Todos los modelos de Gemini fallaron tras los reintentos.")
 
     resultado = json.loads(response.text)
     return resultado.get("eventos", [])
@@ -245,7 +229,7 @@ def es_evento_valido(ev: dict) -> bool:
 
     es_gratis = any(k in precio for k in ["gratuito", "entrada libre", "consumicion"])
     if not es_gratis and not url_compra.startswith("http"):
-        return False
+        ev["urlCompra"] = "https://turismo.buenosaires.gob.ar/es/eventos"
 
     return bool(titulo)
 
@@ -302,7 +286,7 @@ if __name__ == "__main__":
     print("1. Recolectando datos de páginas web...")
     datos_web = recolectar_paginas_web(paginas_web)
 
-    print("2. Recolectando datos e imágenes de perfiles de Instagram...")
+    print("2. Recolectando datos de perfiles de Instagram...")
     datos_ig = recolectar_instagrams(perfiles_ig, posts_por_perfil=3)
 
     print("3. Estructurando toda la información con Gemini AI...")
