@@ -77,9 +77,9 @@ def recolectar_paginas_web(urls: List[str]) -> str:
         texto_limpio = ""
         try:
             print(f"   [WEB] Leyendo: {url}")
-            resp = requests.get(f"https://r.jina.ai/{url}", headers=headers, timeout=20)
+            resp = requests.get(f"https://r.jina.ai/{url}", headers=headers, timeout=25)
             resp.raise_for_status()
-            texto_limpio = resp.text.strip()[:7500]
+            texto_limpio = resp.text.strip()[:15000]
         except Exception:
             try:
                 resp = requests.get(url, headers=headers, timeout=15)
@@ -87,11 +87,12 @@ def recolectar_paginas_web(urls: List[str]) -> str:
                 soup = BeautifulSoup(resp.text, "html.parser")
                 for tag in soup(["script", "style", "nav", "footer", "header"]):
                     tag.decompose()
-                texto_limpio = soup.get_text(separator="\n", strip=True)[:7500]
+                texto_limpio = soup.get_text(separator="\n", strip=True)[:15000]
             except Exception as e:
                 print(f"   [AVISO WEB] No se pudo leer {url}: {e}")
 
         if texto_limpio:
+            print(f"   [WEB OK] Extraídos {len(texto_limpio)} caracteres de {url}")
             texto_total += f"\n--- FUENTE WEB ({url}) ---\n{texto_limpio}\n"
 
     return texto_total
@@ -123,6 +124,7 @@ def recolectar_instagrams(usuarios: List[str], posts_por_perfil: int = 3) -> Lis
                 "usuario": item.get("ownerUsername", ""),
                 "texto": item.get("caption", ""),
             })
+        print(f"   [IG OK] Se obtuvieron {len(posteos)} posteos de Instagram.")
         return posteos
     except Exception as e:
         print(f"   [AVISO IG] Error consultando Apify, se continúa solo con webs: {e}")
@@ -138,7 +140,7 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         print("   [AVISO] No se recolectó contenido nuevo de ninguna fuente.")
         return []
 
-    client = genai.Client(api_key=api_key, http_options={"timeout": 150000})
+    client = genai.Client(api_key=api_key, http_options={"timeout": 90000})
     fecha_actual = datetime.now().strftime("%Y-%m-%d")
 
     contenido = [
@@ -148,7 +150,8 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         Vas a recibir información de páginas web culturales y posteos de Instagram.
 
         Reglas obligatorias:
-        - Extraé únicamente eventos vigentes o próximos (desde {fecha_actual} en adelante) que pertenezcan exclusivamente a las fuentes entregadas. Ignorá sorteos, saludos o eventos ya pasados.
+        - Extraé todos los eventos culturales, ferias, muestras o conciertos vigentes o próximos (desde {fecha_actual} en adelante) que aparezcan en las fuentes entregadas. Ignorá sorteos, saludos o eventos ya finalizados.
+        - Si un evento abarca varios días o toda la semana y sigue vigente desde hoy ({fecha_actual}) en adelante (aunque haya empezado días atrás), poné en 'fecha' la fecha de hoy ({fecha_actual}) o el próximo día de función, y aclaralo en 'fechaTexto'.
         - Descartá eventos que no tengan una sede única y específica (por ejemplo, si dicen "distintos espacios" o "más de 15 sedes").
         - Descartá eventos realizados en el Estadio Monumental / River Plate.
         - Si un evento es pago, incluí el enlace externo de compra en 'urlCompra' (si es en Movistar Arena, usá https://www.movistararena.com.ar/shows; si es en Ciudad Cultural Konex, usá https://www.cckonex.org/agenda/; si no aparece enlace directo a ticketera en la fuente, usá https://turismo.buenosaires.gob.ar/es/eventos).
@@ -170,8 +173,8 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
             )
 
     modelos_a_probar = [
-        "gemini-3.8-flash",
         "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
     ]
     response = None
 
@@ -200,7 +203,11 @@ def procesar_todo_con_gemini(texto_webs: str, posteos_ig: List[dict]) -> List[di
         raise RuntimeError("No se pudo obtener respuesta de Gemini tras los reintentos.")
 
     resultado = json.loads(response.text)
-    return resultado.get("eventos", [])
+    eventos_raw = resultado.get("eventos", [])
+    print(f"   [IA OK] Gemini detectó {len(eventos_raw)} eventos en total:")
+    for ev in eventos_raw:
+        print(f"      -> {ev.get('fecha')} | {ev.get('titulo')} | {ev.get('lugar')}")
+    return eventos_raw
 
 
 def normalizar_texto(texto: str) -> str:
@@ -278,7 +285,13 @@ def actualizar_json_historico(nuevos_eventos: List[dict], ruta_json: str = "even
 
     agregados = 0
     for ev in nuevos_eventos:
-        if not isinstance(ev, dict) or ev.get("fecha", "") < fecha_hoy or not es_evento_valido(ev):
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("fecha", "") < fecha_hoy:
+            print(f"   [DESCARTADO FECHA] {ev.get('titulo')} ({ev.get('fecha')} < {fecha_hoy})")
+            continue
+        if not es_evento_valido(ev):
+            print(f"   [DESCARTADO FILTRO] {ev.get('titulo')} ({ev.get('lugar')})")
             continue
         c_lugar = clave_deduplicacion(ev)
         c_titulo = (normalizar_texto(ev.get("titulo", "")), ev.get("fecha", ""))
