@@ -1,125 +1,6 @@
 [
     {
         "id": 1,
-        "titulo": "Bodega Cordón Blanco - Guiada y Degustación",
-        "categoria": "Gourmet",
-        "zona": "Zona Sur",
-        "localidad": "Tandil",
-        "lugar": "Bodega Cordón Blanco (Galicia 1150, Tandil)",
-        "organizador": "Bodega Cordón Blanco",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Martes a domingos de diciembre",
-        "hora": "11:00 hs",
-        "precio": "Arancelada",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Visitas guiadas por los viñedos y la bodega con degustación de uno a cuatro vinos. Incluye un recorrido de una hora y media por las instalaciones."
-    },
-    {
-        "id": 2,
-        "titulo": "Mafalda Inmersiva",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Recoleta",
-        "lugar": "Centro Cultural Recoleta (Junín 1930)",
-        "organizador": "Centro Cultural Recoleta",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Diciembre de 2026",
-        "hora": "12:00 a 20:00 hs",
-        "precio": "Pago (desde $24.000)",
-        "urlCompra": "https://www.ticketek.com.ar/mafalda-inmersiva/centro-cultural-recoleta",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Recorrido multisensorial e interactivo de 1.300 m² que da vida al universo de Quino mediante video mapping, proyecciones 360°, realidad virtual y escenografías volumétricas."
-    },
-    {
-        "id": 3,
-        "titulo": "Mirador Obelisco",
-        "categoria": "Entretenimiento",
-        "zona": "CABA",
-        "localidad": "San Nicolás",
-        "lugar": "Obelisco de Buenos Aires (Av. 9 de Julio y Av. Corrientes)",
-        "organizador": "Gobierno de la Ciudad de Buenos Aires",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Diciembre de 2026",
-        "hora": "09:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Experiencia panorámica a 67,5 metros de altura en la cima del emblemático monumento porteño, accesible mediante un moderno ascensor vidriado."
-    },
-    {
-        "id": 4,
-        "titulo": "Blow Up Reloaded",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "La Rural (Av Santa Fe y Thames)",
-        "organizador": "Blow Up Experience",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Diciembre de 2026",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Renovada edición del exitoso fenómeno de arte inflable y tecnología sensorial en Latinoamérica, con propuestas extravagantes y áreas inmersivas interactivas."
-    },
-    {
-        "id": 5,
-        "titulo": "Hot Wheels City Experience",
-        "categoria": "Entretenimiento",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "La Rural (Av Santa Fe y Thames)",
-        "organizador": "La Rural Ticket",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Diciembre de 2026",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Gratuita",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Aventura interactiva basada en la reconocida marca de automóviles para que los más chicos exploren zonas de juego, diseñen vehículos y participen de misiones dinámicas."
-    },
-    {
-        "id": 6,
-        "titulo": "Exposición Disney Buenos Aires",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "Predio Ferial de Palermo",
-        "organizador": "Disney Argentina",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Hasta el 12 de diciembre",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Gratuita",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Últimos días para recorrer salas temáticas interactivas inspiradas en El Rey León y los personajes más icónicos de la animación clásica."
-    },
-    {
-        "id": 7,
-        "titulo": "Obra 'Todos y ninguno'",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "San Nicolás",
-        "lugar": "Teatro San Martín - Sala Cunill Cabanellas (Avda. Corrientes 1530)",
-        "organizador": "Complejo Teatral de Buenos Aires",
-        "fecha": "2026-12-02",
-        "fechaTexto": "Miércoles 2 y jueves 3 de diciembre",
-        "hora": "19:30 hs",
-        "precio": "Gratuita",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Pieza ganadora del certamen de dramaturgia 'La capa de Wallenberg', que reflexiona sobre la violencia, los discursos de odio y la discriminación en la adolescencia."
-    },
-    {
-        "id": 8,
         "titulo": "Hot Wheels City Experience",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -136,7 +17,7 @@
         "descripcion": "Experiencia interactiva que combina velocidad y diversión para toda la familia con estaciones temáticas, autos emblemáticos, Zona Gamer, Museo Hot Wheels y un circuito de karting."
     },
     {
-        "id": 9,
+        "id": 2,
         "titulo": "La Casa de Bluey",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -153,7 +34,7 @@
         "descripcion": "Experiencia inmersiva de la serie infantil con sonido de alta definición, mapping, iluminación y recursos visuales para recorrer la casa de Bluey, cumplir misiones sorpresa y resolver desafíos interactivos."
     },
     {
-        "id": 10,
+        "id": 3,
         "titulo": "6º Expo Bragado Futuro",
         "categoria": "Arte y Cultura",
         "zona": "Zona Oeste",
@@ -170,7 +51,7 @@
         "descripcion": "Muestra de tecnología aplicada, innovación, desarrollo productivo y emprendedurismo. Cuenta con disertaciones de especialistas, Expo Educativa y Laboral con instituciones universitarias."
     },
     {
-        "id": 11,
+        "id": 4,
         "titulo": "Bodega Saldungaray - Terruño y degustación",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -187,7 +68,92 @@
         "descripcion": "Recorrido guiado por el interior de la bodega con explicación del proceso de elaboración de vinos y caracterización de terruño. Incluye degustación de dos vinos y opción de catas dirigidas."
     },
     {
-        "id": 12,
+        "id": 5,
+        "titulo": "Bodega Cordón Blanco - Guiada y Degustación",
+        "categoria": "Gourmet",
+        "zona": "Zona Sur",
+        "localidad": "Tandil",
+        "lugar": "Bodega Cordón Blanco (Galicia 1150)",
+        "organizador": "Bodega Cordón Blanco",
+        "fecha": "2026-12-03",
+        "fechaTexto": "Martes a domingos de diciembre",
+        "hora": "Martes a viernes a las 11:00 hs, sábados a las 11:30 y 15:00 hs, domingos a las 11:00 hs",
+        "precio": "Arancelada",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": true,
+        "urlReserva": null,
+        "descripcion": "Visitas guiadas por los viñedos y la bodega con degustación de vinos de alta calidad. Una experiencia imperdible en la región serrana."
+    },
+    {
+        "id": 6,
+        "titulo": "Mafalda Inmersiva",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "Recoleta",
+        "lugar": "Centro Cultural Recoleta (Junín 1930)",
+        "organizador": "Centro Cultural Recoleta",
+        "fecha": "2026-12-03",
+        "fechaTexto": "Jueves a domingos",
+        "hora": "12:00 hs",
+        "precio": "Pago (desde $24.000)",
+        "urlCompra": "https://www.ticketek.com.ar/mafalda-inmersiva/centro-cultural-recoleta",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Experiencia multisensorial e interactiva para entrar al universo de Quino mediante proyecciones 360°, realidad virtual y maquetas volumétricas."
+    },
+    {
+        "id": 7,
+        "titulo": "American Food Week",
+        "categoria": "Gourmet",
+        "zona": "CABA",
+        "localidad": "CABA",
+        "lugar": "Diferentes establecimientos gastronómicos de CABA",
+        "organizador": "Cámara de Comercio",
+        "fecha": "2026-12-03",
+        "fechaTexto": "30 de noviembre al 9 de diciembre",
+        "hora": "Todo el día",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Celebración culinaria con promociones especiales en 53 establecimientos gastronómicos que ofrecen hamburguesas, comidas típicas norteamericanas y repostería."
+    },
+    {
+        "id": 8,
+        "titulo": "Mirador Obelisco",
+        "categoria": "Entretenimiento",
+        "zona": "CABA",
+        "localidad": "San Nicolás",
+        "lugar": "Obelisco (Plaza de la República)",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-12-03",
+        "fechaTexto": "Miércoles a domingos",
+        "hora": "Domingos a miércoles de 9:00 a 21:00 hs, jueves a sábados de 9:00 a 23:45 hs",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Experiencia panorámica 360° desde la cima del Obelisco, a 67,5 metros de altura, accesible mediante un moderno ascensor vidriado."
+    },
+    {
+        "id": 9,
+        "titulo": "Blow Up Reloaded",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "Palermo",
+        "lugar": "La Rural (Av. Sarmiento 2704)",
+        "organizador": "Blow Up Experience",
+        "fecha": "2026-12-03",
+        "fechaTexto": "Martes a domingos",
+        "hora": "Martes a viernes de 12:00 a 20:00 hs, sábados, domingos y feriados de 10:00 a 20:00 hs",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Tercera edición renovada del exitoso fenómeno de arte inflable, tecnología y entretenimiento sensorial de Latinoamérica."
+    },
+    {
+        "id": 10,
         "titulo": "Muestra del Taller de Danza Contemporánea del Teatro San Martín",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -204,23 +170,24 @@
         "descripcion": "Tradicional muestra de cierre del ciclo lectivo del Taller de Danza Contemporánea con piezas coreográficas originales y repertorio variado."
     },
     {
-        "id": 13,
-        "titulo": "10ª Semana de Sitges en Buenos Aires",
+        "id": 11,
+        "titulo": "Semana de Sitges en Buenos Aires",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
         "localidad": "CABA",
         "lugar": "Centro Cultural 25 de Mayo (Av. Triunvirato 4444)",
-        "organizador": "Festivales GCBA",
+        "organizador": "Ministerio de Cultura GCBA",
         "fecha": "2026-12-04",
-        "fechaTexto": "4 al 6 de diciembre",
-        "hora": "18:00 hs",
+        "fechaTexto": null,
+        "hora": "21:30 hs",
         "precio": "Gratuito",
+        "urlCompra": null,
         "reservaPrevia": true,
-        "urlReserva": "https://cc25.org/cine",
-        "descripcion": "Selección de películas del Festival de cine fantástico de Sitges con la presencia de autoridades del festival internacional."
+        "urlReserva": "https://cc25.org",
+        "descripcion": "Proyección especial de películas de género fantástico en el marco de la Semana de Sitges, presentando la película Gummy con la presencia de directores y actores."
     },
     {
-        "id": 14,
+        "id": 12,
         "titulo": "19º Fiesta de la Vaquillona Asada con Cuero Germaniense",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -237,7 +204,7 @@
         "descripcion": "Tradicional fiesta popular con desfile de agrupaciones gauchas, almuerzo de asado con cuero, destrezas criollas y espectáculos musicales en vivo."
     },
     {
-        "id": 15,
+        "id": 13,
         "titulo": "19º Fiesta de la Vaquillona Asada con Cuero Germaniense",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -254,7 +221,7 @@
         "descripcion": "Tradicional fiesta popular con espectáculos musicales en vivo, desfile de agrupaciones gauchas, juego de riendas y un gran almuerzo con asado con cuero y cierre de Los Palmeras."
     },
     {
-        "id": 16,
+        "id": 14,
         "titulo": "Festival Raíces Provincianas 2026",
         "categoria": "Música y Recitales",
         "zona": "Zona Norte",
@@ -271,7 +238,7 @@
         "descripcion": "Feria de emprendedores y entidades de bien público con patio de comidas y espectáculos folklóricos. Cuenta con destacados cierres musicales a cargo de Juanjo Abregú, Bruno Arias y Raly Barrionuevo."
     },
     {
-        "id": 17,
+        "id": 15,
         "titulo": "Fiesta de la Cerveza e Inauguración de la Temporada",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -288,7 +255,7 @@
         "descripcion": "Evento de apertura de temporada que ofrece un completo patio gastronómico con diversas variedades de cerveza, música en vivo con DJ, artesanos y emprendedores."
     },
     {
-        "id": 18,
+        "id": 16,
         "titulo": "Argentina Comic-Con",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -305,7 +272,7 @@
         "descripcion": "Megaevento de la cultura pop con atracciones familiares, presentaciones, talleres, conferencias exclusivas con artistas internacionales, videojuegos, cosplay y variada gastronomía."
     },
     {
-        "id": 19,
+        "id": 17,
         "titulo": "Concierto 80 Aniversario de la Filarmónica de Buenos Aires",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -322,7 +289,7 @@
         "descripcion": "Monumental sinfonía conmemorativa de 80 minutos por el aniversario de la Orquesta Filarmónica de Buenos Aires, con transmisión online gratuita."
     },
     {
-        "id": 20,
+        "id": 18,
         "titulo": "Orquesta del Tango de Buenos Aires en el Anfi",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -339,7 +306,7 @@
         "descripcion": "Concierto al aire libre de la Orquesta del Tango de Buenos Aires dirigida por Juan Carlos Cuacci y Néstor Marconi en el renovado horario estival del anfiteatro."
     },
     {
-        "id": 21,
+        "id": 19,
         "titulo": "Fiesta del Queso Tandilero",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -356,7 +323,7 @@
         "descripcion": "Fiesta popular en cercanías del Parque Independencia que celebra la tradición quesera de Tandil con stands de venta de productos locales, clases de cocina, capacitaciones, sector de juegos infantiles, espectáculos musicales, patio de comidas y foodtrucks."
     },
     {
-        "id": 22,
+        "id": 20,
         "titulo": "D’Gustar en Mercedes con Festival de Colectividades",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -373,7 +340,7 @@
         "descripcion": "Cuatro jornadas de fiesta multicultural con más de 30 puestos gastronómicos del mundo, feria artesanal y recitales en vivo de Las Guerreras K-Pop, G Sony y El Súper Quinteto."
     },
     {
-        "id": 23,
+        "id": 21,
         "titulo": "12K Runners Fox Fondo de entrenamiento",
         "categoria": "Entretenimiento",
         "zona": "Zona Sur",
@@ -390,7 +357,7 @@
         "descripcion": "Actividad física y recreativa no competitiva para recorrer corriendo las playas, médanos, senderos y bosques de Pinamar. Se recomienda llevar hidratación y elementos lumínicos."
     },
     {
-        "id": 24,
+        "id": 22,
         "titulo": "27º Fiesta de Colectividades",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Sur",
@@ -407,7 +374,7 @@
         "descripcion": "Encuentro con gastronomía típica, música en vivo, danzas, artesanos y emprendedores de diversas colectividades."
     },
     {
-        "id": 25,
+        "id": 23,
         "titulo": "13º Fiesta Regional de la Historia de la Carne",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -424,7 +391,7 @@
         "descripcion": "Encuentro gastronómico y cultural centrado en un gran asado popular con vaquillona al asador, acompañado de feria de artesanías, danzas y peñas folklóricas."
     },
     {
-        "id": 26,
+        "id": 24,
         "titulo": "Festival Ciudad Joven",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -441,7 +408,7 @@
         "descripcion": "Encuentro al aire libre junto a la Floralis Genérica con música en vivo de DJ Kirāmomo y Los Totora festejando sus 25 años. Incluye karaoke, puestos de comida y cabina de fotos."
     },
     {
-        "id": 27,
+        "id": 25,
         "titulo": "Van Gogh Inmersivo en el Colón",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -458,7 +425,7 @@
         "descripcion": "Exhibición sin precedentes que invita a descubrir el universo expresivo del pintor postimpresionista a través de salas inmersivas con proyecciones digitales en formato 360 grados."
     },
     {
-        "id": 28,
+        "id": 26,
         "titulo": "Festival de Cocina Italiana",
         "categoria": "Gourmet",
         "zona": "CABA",
@@ -475,7 +442,7 @@
         "descripcion": "Fin de semana dedicado a saborear platos típicos italianos y de autor al aire libre, acompañado de música, DJs y una exhibición de vehículos clásicos como Vespas y Fiat 600."
     },
     {
-        "id": 29,
+        "id": 27,
         "titulo": "Luthería en Buenos Aires",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -492,7 +459,7 @@
         "descripcion": "Vigésima quinta edición del encuentro que reúne a constructores de instrumentos musicales artesanales de todo el país, con exposición de piezas, charlas y microconciertos."
     },
     {
-        "id": 30,
+        "id": 28,
         "titulo": "Festival Navideño de General Alvear",
         "categoria": "Ferias y Artesanías",
         "zona": "Zona Oeste",
@@ -509,7 +476,7 @@
         "descripcion": "Celebración festiva que incluye espectáculos musicales del Chino Agostini y The Palmers junto al Primer Concurso de Pan Dulce Artesanal en vivo."
     },
     {
-        "id": 31,
+        "id": 29,
         "titulo": "Cine bajo las estrellas en el Parque de la Memoria",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -526,7 +493,7 @@
         "descripcion": "Ciclo gratuito de cine al aire libre junto al río para disfrutar de destacadas proyecciones cinematográficas bajo las estrellas durante las noches cálidas de diciembre."
     },
     {
-        "id": 32,
+        "id": 30,
         "titulo": "La Bella Durmiente - Ballet Fluorescente",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -543,7 +510,7 @@
         "descripcion": "Versión renovada del clásico de Tchaikovsky interpretada por bailarines que brillan en la oscuridad dentro de una antigua fábrica cultural."
     },
     {
-        "id": 33,
+        "id": 31,
         "titulo": "Feria de Artesanos de Plaza Francia",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -560,7 +527,7 @@
         "descripcion": "Histórica feria artesanal al aire libre con más de cincuenta años de trayectoria, que ofrece creaciones en cuero, plata, cerámica y metales junto a arboledas."
     },
     {
-        "id": 34,
+        "id": 32,
         "titulo": "Flor Paz y Fogoneros Dúo en Concierto",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -577,7 +544,24 @@
         "descripcion": "Presentación musical enmarcada en el ciclo 'Chacarera sobre el mic', ofreciendo una velada de folclore moderno al aire libre en el Parque Centenario."
     },
     {
-        "id": 35,
+        "id": 33,
+        "titulo": "Luthería en Buenos Aires",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "Recoleta",
+        "lugar": "Centro Cultural Recoleta (Junín 1930)",
+        "organizador": "Asociación de Luthiers",
+        "fecha": "2026-12-05",
+        "fechaTexto": "5, 6 y 7 de diciembre",
+        "hora": "14:00 a 20:00 hs",
+        "precio": "Gratuito",
+        "urlCompra": null,
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Encuentro de luthería artesanal con exposición de instrumentos musicales, charlas especializadas, microconciertos y presentaciones en vivo."
+    },
+    {
+        "id": 34,
         "titulo": "Recital de Diego Torres",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -594,7 +578,7 @@
         "descripcion": "Concierto imperdible de Diego Torres repasando sus grandes éxitos en el estadio cubierto."
     },
     {
-        "id": 36,
+        "id": 35,
         "titulo": "Don Olimpio en el Anfiteatro",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -609,6 +593,23 @@
         "reservaPrevia": null,
         "urlReserva": null,
         "descripcion": "Concierto del grupo de música argentina de raíz folclórica en el tradicional escenario del anfiteatro al aire libre."
+    },
+    {
+        "id": 36,
+        "titulo": "Corrientes 24 h.",
+        "categoria": "Entretenimiento",
+        "zona": "CABA",
+        "localidad": "San Nicolás",
+        "lugar": "Avenida Corrientes",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-12-06",
+        "fechaTexto": null,
+        "hora": "20:00 a 02:00 hs",
+        "precio": "Gratuito",
+        "urlCompra": null,
+        "reservaPrevia": null,
+        "urlReserva": null,
+        "descripcion": "Programación especial al aire libre sobre la tradicional avenida con cine, música, espectáculos de tango y folklore, gastronomía y un cierre musical a cargo de Fer Palacio."
     },
     {
         "id": 37,
