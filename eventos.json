@@ -1,189 +1,6 @@
 [
     {
         "id": 1,
-        "titulo": "Navidad Mágica",
-        "categoria": "Entretenimiento",
-        "zona": "Zona Sur",
-        "localidad": "Tapalqué",
-        "lugar": "Balneario Municipal, Tapalqué",
-        "organizador": "Municipalidad de Tapalqué",
-        "fecha": "2026-12-25",
-        "fechaTexto": "25 de diciembre",
-        "hora": "Noche",
-        "precio": "Gratuita",
-        "descripcion": "Encuentro navideño con actividades, música, gastronomía y la llegada de Papá Noel por la noche en el Balneario Municipal.",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
-    },
-    {
-        "id": 2,
-        "titulo": "Cumbia Konex a cielo abierto: Damas Gratis + Nico Mattioli",
-        "categoria": "Música y Recitales",
-        "zona": "CABA",
-        "localidad": "Almagro",
-        "lugar": "Ciudad Cultural Konex (Sarmiento 3131)",
-        "organizador": "Ciudad Cultural Konex",
-        "fecha": "2026-12-25",
-        "fechaTexto": "25 de diciembre",
-        "hora": "19:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://www.cckonex.org/agenda/",
-        "descripcion": "Gran fiesta de cumbia a cielo abierto para celebrar Navidad con las presentaciones en vivo de Damas Gratis y Nico Mattioli."
-    },
-    {
-        "id": 3,
-        "titulo": "Paseo Gastronómico",
-        "categoria": "Gourmet",
-        "zona": "Zona Sur",
-        "localidad": "Coronel Suárez",
-        "lugar": "Paseo del Riel, Coronel Suárez",
-        "organizador": "Municipalidad de Coronel Suárez",
-        "fecha": "2026-12-25",
-        "fechaTexto": "25 de diciembre al 31 de enero",
-        "hora": "18:00 hs",
-        "precio": "Gratuito",
-        "urlCompra": null,
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Espacio fijo para disfrutar de la gastronomía local durante la temporada de verano con apertura los viernes, sábados y domingos."
-    },
-    {
-        "id": 4,
-        "titulo": "Bodega Cordón Blanco - Guiada y Degustación",
-        "categoria": "Gourmet",
-        "zona": "Zona Sur",
-        "localidad": "Tandil",
-        "lugar": "Galicia 1150, Tandil",
-        "organizador": "Bodega Cordón Blanco",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Martes a domingos de diciembre",
-        "hora": "11:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": true,
-        "urlReserva": null,
-        "descripcion": "Visitas guiadas por los viñedos y la bodega con degustación de uno a cuatro vinos en un entorno único."
-    },
-    {
-        "id": 5,
-        "titulo": "Bodega Saldungaray - Terruño y degustación",
-        "categoria": "Gourmet",
-        "zona": "Zona Sur",
-        "localidad": "Tornquist",
-        "lugar": "Calle 120, zona rural cuartel 9, Pueblo Turístico Saldungaray, Tornquist",
-        "organizador": "Bodega Saldungaray",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Jueves a domingos y feriados de diciembre",
-        "hora": "11:00 a 18:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Recorrido guiado por el interior de la bodega con explicación del proceso de elaboración y degustación de vinos."
-    },
-    {
-        "id": 6,
-        "titulo": "Van Gogh Inmersivo en el Colón",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "San Nicolás",
-        "lugar": "Teatro Colón (Cerrito 618), CABA",
-        "organizador": "Teatro Colón",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Lunes a domingos",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Una exposición multisensorial sin precedentes que invita a descubrir el universo del artista postimpresionista en proyecciones 360°."
-    },
-    {
-        "id": 7,
-        "titulo": "Mafalda Inmersiva",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Recoleta",
-        "lugar": "Centro Cultural Recoleta (Junín 1930), CABA",
-        "organizador": "Centro Cultural Recoleta",
-        "fecha": "2026-12-25",
-        "fechaTexto": "De jueves a domingos",
-        "hora": "Horario habitual del centro cultural",
-        "precio": "Pago",
-        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Recorrido multisensorial e interactivo que integra video mapping, proyecciones 360° y realidad virtual para entrar al universo de Quino."
-    },
-    {
-        "id": 8,
-        "titulo": "La casa de Bluey",
-        "categoria": "Entretenimiento",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "La Rural (Av. Santa Fe y Thames), CABA",
-        "organizador": "La Rural",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Lunes a miércoles, sábados y domingos",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://www.laruralticket.com.ar/event/lacasadebluey",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Experiencia interactiva inspirada en la exitosa serie para recorrer la casa de la familia Heeler y participar de juegos."
-    },
-    {
-        "id": 9,
-        "titulo": "Blow Up Reloaded",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "La Rural (Av. Santa Fe y Thames), CABA",
-        "organizador": "La Rural",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Martes, miércoles, sábados y domingos",
-        "hora": "Martes y miércoles 12:00 a 20:00 hs, sábados y domingos 10:00 a 20:00 hs",
-        "precio": "Pago",
-        "urlCompra": "https://www.laruralticket.com.ar/event/blowup-reloaded",
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Tercera edición renovada de la exitosa experiencia que lleva el arte inflable, la tecnología y el entretenimiento sensorial a otro nivel."
-    },
-    {
-        "id": 10,
-        "titulo": "Hot Wheels City Experience",
-        "categoria": "Entretenimiento",
-        "zona": "CABA",
-        "localidad": "Palermo",
-        "lugar": "La Rural (Av. Santa Fe y Thames), CABA",
-        "organizador": "La Rural",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Lunes a miércoles, sábados y domingos",
-        "hora": "10:00 a 20:00 hs",
-        "precio": "Gratuito",
-        "urlCompra": null,
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Experiencia interactiva inspirada en la marca de autos para compartir una aventura donde la imaginación y el juego son protagonistas."
-    },
-    {
-        "id": 11,
-        "titulo": "Instalación GÉNESIS por Mónica Casella",
-        "categoria": "Arte y Cultura",
-        "zona": "CABA",
-        "localidad": "San Nicolás",
-        "lugar": "Casa de la Cultura (Av. de Mayo 575), CABA",
-        "organizador": "Casa de la Cultura de Buenos Aires",
-        "fecha": "2026-12-25",
-        "fechaTexto": "Hasta el 30 de diciembre de 2026",
-        "hora": "Horario habitual de la casa",
-        "precio": "Gratuito",
-        "urlCompra": null,
-        "reservaPrevia": null,
-        "urlReserva": null,
-        "descripcion": "Constelación inmersiva de esferas y bandas textiles tejidas artesanalmente con etiquetas recicladas que transforma el patio principal."
-    },
-    {
-        "id": 12,
         "titulo": "Astroturismo Estrellas Navideñas",
         "categoria": "Entretenimiento",
         "zona": "Zona Sur",
@@ -200,7 +17,7 @@
         "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
     },
     {
-        "id": 13,
+        "id": 2,
         "titulo": "Bodega Las Antípodas",
         "categoria": "Gourmet",
         "zona": "Zona Norte",
@@ -215,7 +32,7 @@
         "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
     },
     {
-        "id": 14,
+        "id": 3,
         "titulo": "Cava en Bioconstrucción - Bodega La Blanqueada",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -230,7 +47,7 @@
         "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
     },
     {
-        "id": 15,
+        "id": 4,
         "titulo": "Feria de Artesanos de Plaza Francia",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -244,7 +61,7 @@
         "descripcion": "Tradicional feria de artesanos con más de cincuenta años de historia, ofreciendo creaciones originales y trabajos de identidad urbana."
     },
     {
-        "id": 16,
+        "id": 5,
         "titulo": "Cumbia Konex a cielo abierto: Damas Gratis + Nico Mattioli",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -261,7 +78,7 @@
         "descripcion": "Fiesta de cumbia a cielo abierto con las presentaciones en vivo de Damas Gratis y Nico Mattioli."
     },
     {
-        "id": 17,
+        "id": 6,
         "titulo": "Hocico Negro Wines Degustación",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -278,7 +95,7 @@
         "descripcion": "Experiencia enoturística con degustación de vinos y quesos, recorrida por pueblo rural y almuerzo en restaurante de campo."
     },
     {
-        "id": 18,
+        "id": 7,
         "titulo": "Colón Fábrica para niños",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -295,7 +112,7 @@
         "descripcion": "Experiencia guiada para chicos en el taller fábrica del Teatro Colón, descubriendo escenografías, trajes y efectos especiales."
     },
     {
-        "id": 19,
+        "id": 8,
         "titulo": "Tranvía histórico de Buenos Aires",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -312,7 +129,7 @@
         "descripcion": "Recorrido por el barrio de Caballito a bordo de un verdadero tranvía antiguo con carrocerías de época y boletería tradicional."
     },
     {
-        "id": 20,
+        "id": 9,
         "titulo": "West Food Fest",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -329,7 +146,7 @@
         "descripcion": "Encuentro masivo con gastronomía al paso, food trucks, shows en vivo y actividades recreativas para toda la familia."
     },
     {
-        "id": 21,
+        "id": 10,
         "titulo": "El Cascanueces",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -346,7 +163,7 @@
         "descripcion": "El Ballet Estable del Teatro Colón presenta el gran clásico navideño de Piotr Ilich Chaikovski para cerrar su temporada."
     },
     {
-        "id": 22,
+        "id": 11,
         "titulo": "Mirador Obelisco",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -361,7 +178,7 @@
         "descripcion": "Viví una experiencia 360° desde 67,5 metros de altura en la cima del Obelisco porteño."
     },
     {
-        "id": 23,
+        "id": 12,
         "titulo": "Viva Frida",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -378,7 +195,141 @@
         "descripcion": "Exposición que examina la vida, la obra y la construcción de identidad de Frida Kahlo en el marco del 25° aniversario del museo."
     },
     {
-        "id": 24,
+        "id": 13,
+        "titulo": "Navidad Mágica",
+        "categoria": "Entretenimiento",
+        "zona": "Zona Sur",
+        "localidad": "Tapalqué",
+        "lugar": "Balneario Municipal",
+        "organizador": "Municipalidad de Tapalqué",
+        "fecha": "2026-12-26",
+        "fechaTexto": "25 de diciembre",
+        "hora": "Por la noche",
+        "precio": "Gratuita",
+        "descripcion": "Encuentro navideño con actividades, música, gastronomía y la llegada de Papá Noel en el Balneario Municipal de Tapalqué.",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
+    },
+    {
+        "id": 14,
+        "titulo": "Paseo Gastronómico",
+        "categoria": "Gourmet",
+        "zona": "Zona Sur",
+        "localidad": "Coronel Suárez",
+        "lugar": "Paseo del Riel",
+        "organizador": "Municipalidad de Coronel Suárez",
+        "fecha": "2026-12-26",
+        "fechaTexto": "25 de diciembre al 31 de enero",
+        "hora": "Viernes, sábados y domingos de 19:00 a 1:00",
+        "precio": "Gratuita",
+        "descripcion": "Espacio fijo para disfrutar de la gastronomía local durante la temporada de verano en el Paseo del Riel.",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
+    },
+    {
+        "id": 15,
+        "titulo": "Bodega Cordón Blanco - Guiada y Degustación",
+        "categoria": "Gourmet",
+        "zona": "Zona Sur",
+        "localidad": "Tandil",
+        "lugar": "Bodega Cordón Blanco (Galicia 1150)",
+        "organizador": "Bodega Cordón Blanco",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Martes a domingos de diciembre",
+        "hora": "Martes a viernes 11:00 hs; Sábados 11:30 y 15:00 hs; Domingos 11:00 hs",
+        "precio": "Arancelada",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "Visitas guiadas por los viñedos y la bodega con degustación de uno a cuatro vinos."
+    },
+    {
+        "id": 16,
+        "titulo": "Bodega Saldungaray - Terruño y degustación",
+        "categoria": "Gourmet",
+        "zona": "Zona Sur",
+        "localidad": "Tornquist",
+        "lugar": "Bodega Saldungaray (Calle 120, zona rural cuartel 9, Saldungaray)",
+        "organizador": "Bodega Saldungaray",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Jueves a domingos y feriados de diciembre",
+        "hora": "11:00 a 18:00 hs",
+        "precio": "Arancelada",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "Recorrido guiado por el interior de la bodega, explicación del proceso de elaboración de vinos y degustación."
+    },
+    {
+        "id": 17,
+        "titulo": "Van Gogh Inmersivo en el Colón",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "CABA",
+        "lugar": "Teatro Colón (Cerrito 628)",
+        "organizador": "Teatro Colón",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Lunes a domingos",
+        "hora": "10 a 20 hs",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "Una exposición sin precedentes que invita a descubrir el universo expresivo del artista post impresionista en salas inmersivas 360."
+    },
+    {
+        "id": 18,
+        "titulo": "Mafalda Inmersiva",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "Recoleta",
+        "lugar": "Centro Cultural Recoleta (Junín 1930)",
+        "organizador": "Centro Cultural Recoleta",
+        "fecha": "2026-12-26",
+        "fechaTexto": "De jueves a domingos",
+        "hora": "Horarios habituales del centro cultural",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "Recorrido multisensorial e interactivo que integra proyecciones 360 y realidad virtual para entrar al universo de Quino."
+    },
+    {
+        "id": 19,
+        "titulo": "La casa de Bluey",
+        "categoria": "Entretenimiento",
+        "zona": "CABA",
+        "localidad": "CABA",
+        "lugar": "Buenos Aires (Sede asignada)",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Diciembre",
+        "hora": "10 a 20 hs",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "Experiencia interactiva inspirada en la serie para recorrer la casa de la familia Heeler y participar de juegos."
+    },
+    {
+        "id": 20,
+        "titulo": "Blow Up Reloaded",
+        "categoria": "Arte y Cultura",
+        "zona": "CABA",
+        "localidad": "CABA",
+        "lugar": "Buenos Aires (Sede asignada)",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Diciembre",
+        "hora": "Martes y miércoles de 12 a 20 hs. Sábados y domingos de 10 a 20 hs.",
+        "precio": "Pago",
+        "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos",
+        "descripcion": "El fenómeno del arte inflable más exitoso de Latinoamérica regresa con una edición completamente renovada."
+    },
+    {
+        "id": 21,
+        "titulo": "Hot Wheels City Experience",
+        "categoria": "Entretenimiento",
+        "zona": "CABA",
+        "localidad": "CABA",
+        "lugar": "Buenos Aires (Sede asignada)",
+        "organizador": "Gobierno de la Ciudad de Buenos Aires",
+        "fecha": "2026-12-26",
+        "fechaTexto": "Diciembre",
+        "hora": "Lunes a miércoles y fin de semana de 10 a 20 hs.",
+        "precio": "Gratuito",
+        "descripcion": "Experiencia interactiva inspirada en la marca de autos para compartir una aventura llena de juego y diseño."
+    },
+    {
+        "id": 22,
         "titulo": "Hocico Negro Wines Degustación",
         "categoria": "Gourmet",
         "zona": "Zona Sur",
@@ -393,7 +344,7 @@
         "urlCompra": "https://turismo.buenosaires.gob.ar/es/eventos"
     },
     {
-        "id": 25,
+        "id": 23,
         "titulo": "Ballet of Lights: La Bella Durmiente",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -408,7 +359,7 @@
         "descripcion": "Espectáculo de ballet lumínico que recrea el clásico cuento de La Bella Durmiente con una puesta visual innovadora."
     },
     {
-        "id": 26,
+        "id": 24,
         "titulo": "La Bomba de Tiempo",
         "categoria": "Música y Recitales",
         "zona": "CABA",
@@ -425,7 +376,7 @@
         "descripcion": "El tradicional show de improvisación percusiva a cielo abierto de La Bomba de Tiempo."
     },
     {
-        "id": 27,
+        "id": 25,
         "titulo": "Extremos",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -442,7 +393,7 @@
         "descripcion": "Thriller psicológico protagonizado por Silvia Kutika, Julia Zenko y Judith Gabbani sobre un enfrentamiento límite que pone a prueba la verdad, los prejuicios y la justicia."
     },
     {
-        "id": 28,
+        "id": 26,
         "titulo": "Pablo Angeli presenta \"Catarsis con Carmen\"",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -459,7 +410,7 @@
         "descripcion": "Show de humor y stand up de Pablo Angeli junto a su icónico personaje Carmen, con monólogos cómicos, ocurrencias familiares y participación del público."
     },
     {
-        "id": 29,
+        "id": 27,
         "titulo": "Fiesta Nacional de la Cebada Cervecera",
         "categoria": "Música y Recitales",
         "zona": "Zona Sur",
@@ -476,7 +427,7 @@
         "descripcion": "Celebración tradicional de cuatro jornadas a orillas de la laguna de Puan con recitales en vivo, jineteada, deportes náuticos, patio de comidas, feria de artesanos y zona de camping."
     },
     {
-        "id": 30,
+        "id": 28,
         "titulo": "El escritor de todas las cosas",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -493,7 +444,7 @@
         "descripcion": "Obra escrita y dirigida por Javier Daulte y protagonizada por Darío Grandinetti sobre el paso del tiempo, la memoria, los vínculos familiares y la necesidad de crear."
     },
     {
-        "id": 31,
+        "id": 29,
         "titulo": "D’gustar Luján - Festival de Verano",
         "categoria": "Gourmet",
         "zona": "Zona Oeste",
@@ -510,7 +461,7 @@
         "descripcion": "Festival de verano con más de 30 propuestas gastronómicas internacionales, shows en vivo de Los Charros, Candu Domínguez y Los Manseros Santiagueños."
     },
     {
-        "id": 32,
+        "id": 30,
         "titulo": "Feria Kawaii Argentina",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -524,7 +475,7 @@
         "descripcion": "Edición especial de la feria temática kawaii con stands, indumentaria, accesorios y cultura pop asiática."
     },
     {
-        "id": 33,
+        "id": 31,
         "titulo": "Edición Feria Kawaii Boedo",
         "categoria": "Ferias y Artesanías",
         "zona": "CABA",
@@ -541,7 +492,7 @@
         "descripcion": "Nueva edición de la feria temática kawaii con stands de emprendedores, indumentaria, accesorios y cultura asiática."
     },
     {
-        "id": 34,
+        "id": 32,
         "titulo": "Esperando a Godot",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
@@ -558,7 +509,7 @@
         "descripcion": "Regresa la aclamada versión de la obra maestra de Samuel Beckett dirigida por Helena Pimenta y protagonizada por Daniel Aráoz, Luis Ziembrowski, Osvaldo Santoro y Pablo Seijo."
     },
     {
-        "id": 35,
+        "id": 33,
         "titulo": "El Jefe del Jefe",
         "categoria": "Entretenimiento",
         "zona": "CABA",
@@ -575,7 +526,7 @@
         "descripcion": "Comedia protagonizada por Diego Peretti y Federico D'Elía donde el dueño de una empresa contrata a un actor desocupado para hacerse pasar por el presidente ficticio de la compañía."
     },
     {
-        "id": 36,
+        "id": 34,
         "titulo": "Caídos del Mapa",
         "categoria": "Arte y Cultura",
         "zona": "CABA",
